@@ -1,12 +1,10 @@
-# Minutes
-
-### 07.02.2024
+## 07.02.2024
 
 **notes vi**
 
 -- Allocation of tasks
 
-- Fixing error log -- Thomas
+- Fixing error log, improving verbosity -- Thomas
 - Fixing sdcflows -- Vi
 - Looking into upgrading dependencies -- Lea
 
