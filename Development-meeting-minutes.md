@@ -35,3 +35,6 @@
     - Comment all code so it is possible to take a break and go back to the project later.
     - Sit with lea to talk with `brokenprocesspool Error`
 
+## 21.02.2024
+
+- *AP Ilya*: Get access to Snellius cluster for Tomas
