@@ -2,8 +2,7 @@
 
 - **AP Ilya**: Get access to Snellius cluster for Tomas.
 - Migration to Ruff successful, linting issues solved.
-- No word from the Freesurfer team yet. **AP Ilya**: send reminder.
-- 
+- No word from the Freesurfer team yet. **AP Ilya**: send reminder. 
 
 ## 14.02.2024
 
