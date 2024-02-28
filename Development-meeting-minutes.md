@@ -1,7 +1,7 @@
 ## 28.02.2024
 
 - Tomas and Violeta have access to Snellius now.
--  
+- Migration to Conda to build completely without pip succesfull
 
 
 ## 21.02.2024
