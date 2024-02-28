@@ -1,3 +1,9 @@
+## 28.02.2024
+
+- Tomas and Violeta have access to Snellius now.
+-  
+
+
 ## 21.02.2024
 
 - **AP Ilya**: Get access to Snellius cluster for Tomas.
