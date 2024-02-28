@@ -3,6 +3,7 @@
 - Tomas and Violeta have access to Snellius now.
 - Migration to Conda to build completely without pip succesful
 - **AP Lea**: Show current code for data entry in HALFpipe (tag_glob) to Tomas for integration in new UI.  
+- **AP Everyone**: Start updating at the beginning of each weekly meeting of how it went with the weekly goals. Reference the rest of the team when replying to an issue in the Google groups.
 
 
 ## 21.02.2024
