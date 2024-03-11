@@ -1,6 +1,8 @@
 ## 05.03.2024
 
 - Updating to fmriprep is a possibility by changing the version number in the fmriprep recipe (and the version of the nipreps dependency). Creating a halfpipe recipe, removing unnecessary `requirement.txt files` and `install-requirements.sh`, and adapting `Dockerfile` to reflect these changes remains to be done. This has lower priority because before upgrading fmriprep, we need to have a minimum working test of the consistency. **AP Lea**: Review current conda_nii branch, then merge into main.
+- **AP Tomáš**: **BrokenPoolExecutor Issue** : A toy model is in progress to explore optimal use of the multiprocessing library, with findings suggesting manual setup may enhance logging. Tomáš will refine this model to allow for failed task resubmission.
+    **UI Widget for Non-Bids Data**: As of this week, Tomáš will begin to work on an UI widget to facilitate non-bids data input.
 - **AP Vi**: Fix datalad downloading issue in container or transition to openneuropy.
 - Discussed plan for consistency metrics: Minimum working of `test_compare_consistency` should include atlas FC (non voxel-based feature) comparison and ReHo comparison (voxel-based feature).
 <img src="https://github.com/HALFpipe/HALFpipe/assets/82386207/89d996be-c3cc-48d3-af28-50d248f17caf" width="800" height="550">
