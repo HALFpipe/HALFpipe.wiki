@@ -11,8 +11,10 @@ conda activate halfpipe
 ```bash
 git clone https://github.com/HALFpipe/HALFpipe.git halfpipe
 cd halfpipe
-./install-requirements.sh --requirements-file requirements.txt
-pip install --no-deps --editable .
+
 mamba mambabuild --channel conda-forge recipes/rmath
 mamba install rmath --use-local
+
+./install-requirements.sh --requirements-file requirements.txt
+pip install --no-deps --editable .
 ```
