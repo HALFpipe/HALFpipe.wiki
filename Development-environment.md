@@ -1,20 +1,34 @@
-1. Create the environment
+1. Configure `conda` to use `conda-forge` as the main channel by creating a `.condarc` file in your home directory
+```bash
+cat <<EOF > ~/.condarc
+channels:
+  - conda-forge
+EOF
+```
+2. Create the environment
 ```bash
 mamba create --channel conda-forge --name halfpipe \
     "mamba" "python=3.11" "pip" "gdb" "nodejs" "gsl" "boa" "conda-verify"
 ```
-2. Activate the environment
+3. Activate the environment
 ```bash
 conda activate halfpipe
 ```
-3. Download and install HALFpipe
+4. Download the HALFpipe code
 ```bash
 git clone https://github.com/HALFpipe/HALFpipe.git halfpipe
 cd halfpipe
-
+```
+5. Build the R math library
+```bash
 mamba mambabuild --channel conda-forge recipes/rmath
 mamba install rmath --use-local
-
+```
+6. Install dependencies
+```bash
 ./install-requirements.sh --requirements-file requirements.txt
+```
+7. Install HALFpipe
+```bash
 pip install --no-deps --editable .
 ```
