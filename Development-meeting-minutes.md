@@ -1,3 +1,15 @@
+## 12.03.2024
+
+- Tomas gave an update on the status of the UI when dealing with datasets in non-bids format. Tomas will add the feedback from matching file structures. Remains to be decided whether we will have suggestions for the subject name. Remains to be decided whether there will be path completion available using tab.
+
+- Tomas showed BrokenProcesspool error toy model is ready. `Mem_gb` could be increased for the Nodes that always require more memory. And we can have a better error message with the command that is associated to the error. We can test how much we need by running datasets ourselves. Maybe Nadja already has some idea about this. **AP next week**: get input from Nadja.
+
+- Nadja got access to Snellius. She would like to see more examples of batch scripts if we start using it as well.
+
+- **AP Vi**: Better error reporting to Lea when sending information about technical problems (including traceback).
+
+
+
 ## 05.03.2024
 
 - Updating to fmriprep is a possibility by changing the version number in the fmriprep recipe (and the version of the nipreps dependency). Creating a halfpipe recipe, removing unnecessary `requirement.txt files` and `install-requirements.sh`, and adapting `Dockerfile` to reflect these changes remains to be done. This has lower priority because before upgrading fmriprep, we need to have a minimum working test of the consistency. **AP Lea**: Review current conda_nii branch, then merge into main.
