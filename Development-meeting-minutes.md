@@ -1,6 +1,6 @@
 ## 12.03.2024
 
-- Tomas gave an update on the status of the user interface for loading files with a pattern such as `/mnt/data/{subject}/t1w.nii`, where the `{subject}` is automatically inserted after highlighting the corresponding part of the path.
+- Tomáš gave an update on the status of the user interface for loading files with a pattern such as `/mnt/data/{subject}/t1w.nii`, where the `{subject}` is automatically inserted after highlighting the corresponding part of the path.
   * Tomas will add feedback to the interface that includes the count of matching files. This will assist users in judging whether the input they made matches the data.
   * Lea suggested that possible next inputs/suggestions should be shown below the text input line to assist the user when entering paths. This may then be used for tab completion.
   * Lea suggested that the previous way of inputting via `{subject}`, etc., should remain possible
