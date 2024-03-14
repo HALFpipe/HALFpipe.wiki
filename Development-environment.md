@@ -21,7 +21,7 @@ cd halfpipe
 ```
 5. Build the R math library
 ```bash
-mamba mambabuild --channel conda-forge recipes/rmath
+conda mambabuild --channel conda-forge recipes/rmath
 mamba install rmath --use-local
 ```
 6. Install dependencies
