@@ -5,9 +5,12 @@
   * Lea requested that possible next inputs/suggestions should be shown below the text input line to assist the user when entering paths. This may then be used for tab completion.
   * Lea requested that the previous way of inputting via `{subject}`, etc., remain possible
 
-- Tomas showed off a proof of concept for a new runner plugin that does not use a `ProcessPoolExecutor` but instead spawns individual processes for each step.
-  * Discussion point was whether we really need a new runner plugin, or whether goals could be accomplished by simpler means. For example, `mem_gb` could be increased for the steps that always require more memory. This would require measurements of memory usage for the known problematic nodes such as Melodic, FLIRT or ICA-AROMA. **AP next week**: Maybe Nadza already has some idea about this, let's ask her.
-  * The approach with the runner plugin allows a better error message to be printed that includes the command that crashed.  
+- Tomáš showed off a proof of concept for a new runner plugin that does not use a `ProcessPoolExecutor` but instead spawns individual processes for each step.
+  * Discussion point was whether we really need a new runner plugin, or whether goals could be accomplished by simpler means. 
+    * For example, `mem_gb` could be increased for the steps that always require more memory. This would require measurements of memory usage for the known problematic nodes such as Melodic, FLIRT or ICA-AROMA. **AP next week**: Maybe Nadza already has some idea about this, let's ask her.
+    * On the other hand, the approach with the runner plugin allows a better error message to be printed that includes the command that crashed.  
+  * Lea suggested to continue with the implementation of the new runner plugin.
+  * **AP Tomáš**: Send Lea the proof of concept and discuss next steps with her.
 
 - Violeta finished a proof of concept that downloads a dataset from OpenNeuro and runs HALFpipe on it via Pytest.
   * **AP Lea**: Figure out remaining issues for downloading datasets after feedback from Violeta
