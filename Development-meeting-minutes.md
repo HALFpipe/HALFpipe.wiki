@@ -7,8 +7,7 @@
   * Lea suggested that placeholder text for the instructions could be added, to get a better feel for how the new widget would look and feel in practice
 
 - Tomáš showed off a proof of concept for a new runner plugin that does not use a `ProcessPoolExecutor` but instead spawns individual processes for each step.
-  * Discussion point was whether we really need a new runner plugin, or whether goals could be accomplished by simpler means. 
-    * On the other hand, the approach with the runner plugin allows a better error message to be printed that includes the command that crashed.  
+  * Discussion point was whether we really need a new runner plugin, or whether goals could be accomplished by simpler means. The approach with the runner plugin allows a better error message to be printed that includes the command that crashed.  
   * Lea suggested to continue with the implementation of the new runner plugin, first inside HALFpipe and then later potentially contribute it back to Nipype.
   * **AP Tomáš**: Send Lea the proof of concept and discuss next steps with her.
 
