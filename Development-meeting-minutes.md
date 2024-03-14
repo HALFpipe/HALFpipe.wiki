@@ -2,9 +2,9 @@
 
 - Tomas gave an update on the status of the user interface for loading files with a pattern such as `/mnt/data/{subject}/t1w.nii`, where the `{subject}` is automatically inserted after highlighting the corresponding part of the path.
   * Tomas will add feedback to the interface that includes the count of matching files. This will assist users in judging whether the input they made matches the data.
-  * Lea requested that possible next inputs/suggestions should be shown below the text input line to assist the user when entering paths. This may then be used for tab completion.
-  * Lea requested that the previous way of inputting via `{subject}`, etc., remain possible
-  * Lea requested that placeholder text for the instructions would be added, to get a better feel for how the new widget would look and feel in practice
+  * Lea suggested that possible next inputs/suggestions should be shown below the text input line to assist the user when entering paths. This may then be used for tab completion.
+  * Lea suggested that the previous way of inputting via `{subject}`, etc., remain possible
+  * Lea suggested that placeholder text for the instructions would be added, to get a better feel for how the new widget would look and feel in practice
 
 - Tomáš showed off a proof of concept for a new runner plugin that does not use a `ProcessPoolExecutor` but instead spawns individual processes for each step.
   * Discussion point was whether we really need a new runner plugin, or whether goals could be accomplished by simpler means. 
