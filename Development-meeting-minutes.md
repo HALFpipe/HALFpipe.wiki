@@ -6,12 +6,13 @@
   * Lea requested that the previous way of inputting via `{subject}`, etc., remain possible
 
 - Tomas showed off a proof of concept for a new runner plugin that does not use a `ProcessPoolExecutor` but instead spawns individual processes for each step.
-  * Discussion point was whether we really need a new runner plugin, or whether goals could be accomplished by simpler means. For example, `mem_gb` could be increased for the steps that always require more memory. This would require measurements of memory usage for the known problematic nodes such as Melodic, FLIRT or ICA-AROMA. Maybe Nadza already has some idea about this. **AP next week**: Get input from Nadjza.
+  * Discussion point was whether we really need a new runner plugin, or whether goals could be accomplished by simpler means. For example, `mem_gb` could be increased for the steps that always require more memory. This would require measurements of memory usage for the known problematic nodes such as Melodic, FLIRT or ICA-AROMA. **AP next week**: Maybe Nadza already has some idea about this, let's ask her.
   * The approach with the runner plugin allows a better error message to be printed that includes the command that crashed.  
 
-- Nadja got access to Snellius. She would like to see more examples of batch scripts if we start using it as well.
+- Violeta finished a proof of concept that downloads a dataset from OpenNeuro and runs HALFpipe on it via Pytest.
+  * **AP Lea**: Figure out remaining issues for downloading datasets after feedback from Violeta
 
-- **AP Vi**: Better error reporting to Lea when sending information about technical problems (including traceback).
+- Nadza got access to Snellius. She would like to see more examples of batch scripts if we start using it as well.
 
 ## 05.03.2024
 
