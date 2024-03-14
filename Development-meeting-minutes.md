@@ -1,14 +1,17 @@
 ## 12.03.2024
 
-- Tomas gave an update on the status of the UI when dealing with datasets in non-bids format. Tomas will add the feedback from matching file structures. Remains to be decided whether we will have suggestions for the subject name. Remains to be decided whether there will be path completion available using tab.
+- Tomas gave an update on the status of the user interface for loading files with a pattern such as `/mnt/data/{subject}/t1w.nii`, where the `{subject}` is automatically inserted after highlighting the corresponding part of the path.
+  * Tomas will add feedback to the interface that includes the count of matching files. This will assist users in judging whether the input they made matches the data.
+  * Lea requested that possible next inputs/suggestions should be shown below the text input line to assist the user when entering paths. This may then be used for tab completion.
+  * Lea requested that the previous way of inputting via `{subject}`, etc., remain possible
 
-- Tomas showed BrokenProcesspool error toy model is ready. `Mem_gb` could be increased for the Nodes that always require more memory. And we can have a better error message with the command that is associated to the error. We can test how much we need by running datasets ourselves. Maybe Nadja already has some idea about this. **AP next week**: get input from Nadja.
+- Tomas showed off a proof of concept for a new runner plugin that does not use a `ProcessPoolExecutor` but instead spawns individual processes for each step.
+  * Discussion point was whether we really need a new runner plugin, or whether goals could be accomplished by simpler means. For example, `mem_gb` could be increased for the steps that always require more memory. This would require measurements of memory usage for the known problematic nodes such as Melodic, FLIRT or ICA-AROMA. Maybe Nadza already has some idea about this. **AP next week**: Get input from Nadjza.
+  * The approach with the runner plugin allows a better error message to be printed that includes the command that crashed.  
 
 - Nadja got access to Snellius. She would like to see more examples of batch scripts if we start using it as well.
 
 - **AP Vi**: Better error reporting to Lea when sending information about technical problems (including traceback).
-
-
 
 ## 05.03.2024
 
