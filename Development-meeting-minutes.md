@@ -1,3 +1,7 @@
+## 19.03.2024
+- Tomáš sent a multiprocessing toymodel to Lea. 
+
+
 ## 12.03.2024
 
 - Tomáš gave an update on the status of the user interface for loading files with a pattern such as `/mnt/data/{subject}/t1w.nii`, where the `{subject}` is automatically inserted after highlighting the corresponding part of the path.
