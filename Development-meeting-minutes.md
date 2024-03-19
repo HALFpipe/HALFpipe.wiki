@@ -1,6 +1,8 @@
 ## 19.03.2024
-- Tomáš sent a multiprocessing toymodel to Lea. 
-
+- Tomáš sent a multiprocessing toymodel to Lea. The toymodel re-queues failed tasks and starts a new process to try to process it again. In the end, the toymodel outputs two reports (dictionaries). One with the tasks' numbers, their start and finish times and the number of process that was taking care of it. The second reports (dictionary) shows the starts of the processes, their exit codes and exceptions. 
+About the priority, there is a type of Queue called "PriorityQueue" which we can use when assigning the importance of the tasks.
+  * **AP Lea**: Have a look at the toymodel.
+- UI: Tomáš is building Textual widget for task completion. Should be done for the next meeting.
 
 ## 12.03.2024
 
