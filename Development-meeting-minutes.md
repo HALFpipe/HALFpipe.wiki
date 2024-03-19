@@ -1,8 +1,19 @@
 ## 19.03.2024
+
+Next week there is no meeting. On the 2nd of April Tomas will be on vacation, so the week after that one (9/April) Tomas will aim to finalize the widget for auto-completion in the UI. When this is in a working state, Tomas will push this widget to his branch.
+
 - Tomáš sent a multiprocessing toymodel to Lea. The toymodel re-queues failed tasks and starts a new process to try to process it again. In the end, the toymodel outputs two reports (dictionaries). One with the tasks' numbers, their start and finish times and the number of process that was taking care of it. The second reports (dictionary) shows the starts of the processes, their exit codes and exceptions. 
-About the priority, there is a type of Queue called "PriorityQueue" which we can use when assigning the importance of the tasks.
+About the priority, there is a type of Queue called "PriorityQueue" which we can use when assigning the importance of the tasks. We thought about prioritising the tasks based on the node posistion in the hierarchy and degree of connections. 
   * **AP Lea**: Have a look at the toymodel.
 - UI: Tomáš is building Textual widget for task completion. Should be done for the next meeting.
+
+- Vi reported her progress on the `test_consistency` project. She preprocessed and obtained the features for all of the desired participants and datasets, and submitted the halfpipe derivatives to OSF. She started to implement a function to compare and visualize some of the results. A complete run with the 4 subjects will take about 13-14 hours, and potentially we run the risk that during this time the self-hosted runner loses connection with the server ([see this for reference](https://github.com/HALFpipe/HALFpipe/actions/runs/8279608674)). Vi adapted the current `continuous_integration.yml` file to only run the test_consistency with Halfpipe releases for now. 
+  * **AP Vi**: Have to calculate the TSNR image from the func preprocessed files to compare, potentially using a fslmaths function or the existing TSNR node. The preprocessed functional files are unnecessary for the final zip because we will not be running comparisons between them. After creating the TSNR images, the plan would be do some cleanup (e.g. possibly we also just want one of the DualRegression z_stat maps) and then resubmit the new version of the zip file to OSF.
+  * **AP Vi**: Investigate a potential solution for the loss in connection between server and the runner. It could be that this issue is ephemeral, but maybe there is a way to ensure that it won't lose connection when running the test. Another idea would be to run this test as a script separately instead of as a part of the test suite. **AP Lea**: Provide input if she already has a hunch on how to tackle this. 
+
+- Vi flies back on the 12th of April, and will be back working on the 15th of April. After return, it would be a good idea to run a batch script on the Snellius cluster where we preprocess the same features on the same subject 100 times to establish the inherent range of variation that comes from the stochastic components of the pipeline. This can be used to inform our `test_consistency` visualizations. It would be useful to see how Lea has done her batch scripts on HPCs in the past to make progress in this issue faster. **AP Vi and Lea (and Nadja?)**: Look into this together upon Vi's return? Seeing this script would potentially also be useful for Nadja (she could decide if she wants to join?)
+
+
 
 ## 12.03.2024
 
