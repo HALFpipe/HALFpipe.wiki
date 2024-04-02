@@ -1,3 +1,13 @@
+## 02.04.2024
+
+- Talk about the toy model for multiprocessing next week. 
+  * **AP Lea**: Have a look.
+- Tomáš has uploaded some new code for the user interface.
+  * **AP Lea**: Have a look.
+- We decided to move the consistency check from the continuous integration workflow to a new workflow.
+- The tSNR image in standard space is always calculated in the workflow (see https://github.com/HALFpipe/HALFpipe/blob/fc74cded917f594416545a614fd05b91c586b785/src/halfpipe/workflows/reports/func.py#L113-L115)
+- 
+
 ## 19.03.2024
 
 Next week there is no meeting. On the 2nd of April Tomas will be on vacation, so the week after that one (9/April) Tomas will aim to finalize the widget for auto-completion in the UI. When this is in a working state, Tomas will push this widget to his branch.
