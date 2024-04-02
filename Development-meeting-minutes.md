@@ -1,12 +1,27 @@
 ## 02.04.2024
 
-- Talk about the toy model for multiprocessing next week. 
-  * **AP Lea**: Have a look.
-- Tomáš has uploaded some new code for the user interface.
-  * **AP Lea**: Have a look.
-- We decided to move the consistency check from the continuous integration workflow to a new workflow.
+- Talk about the toy model for multiprocessing next week
+  * **AP Lea**: Have a look
+- Tomáš has uploaded some new code for the user interfac
+  * **AP Lea**: Have a look
+- We decided to move the consistency check from the continuous integration workflow to a new workflow
+
 - The tSNR image in standard space is always calculated in the workflow (see https://github.com/HALFpipe/HALFpipe/blob/fc74cded917f594416545a614fd05b91c586b785/src/halfpipe/workflows/reports/func.py#L113-L115)
-- 
+  * This is an easy way to calculate the tSNR image (**Vi**)
+  * Ilya suggested that we should compare tSNR images in the consistency checks after minimal preprocessing by fMRIPrep and also after the full pipelines that we are running
+
+- Quality control manual
+  * Nadza mentioned that she is recommending that sites not look at the tSNR image for visual quality control
+  * Ilya suggested that the tSNR image always be used in visual quality control, because it can help to spot outliers within datasets that might bias results. It is up to the rater to decide whether any single artifact might bias results, which can be a hard decision. For patient data, it might be a good decision to include as many as possible, whereas for population-based studies there is another criterion.
+  * Maybe review recent pre-print on quality control procedures in AFNI at https://www.biorxiv.org/content/10.1101/2024.03.27.586976v1
+
+- Nadza has trouble running HALFpipe on Snellius due to node allocation policy of the [`thin`](https://servicedesk.surf.nl/wiki/display/WIKI/Snellius+partitions+and+accounting) partition (16 cores/28 GiB of memory)
+  * Lea suggested using the option `--mem-gb 1` to force Nipype to run higher memory usage nodes serially
+  * Lea suggested using the option `--nipype-resource-monitor` for individual subjects to get an idea for how we need to adapt memory limits. Ilya suggested applying this to some other datasets that caused problems in the past
+  * **AP Lea**: Edit Nadza's submission scripts
+  * **AP Lea**: Send examples of SLURM scripts to Vi and Nadza
+
+- Nadza will run an open dataset on the server to create a reference dataset for group statistics with patient groups
 
 ## 19.03.2024
 
