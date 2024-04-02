@@ -22,6 +22,8 @@
   * **AP Lea**: Send examples of SLURM scripts to Vi and Nadza
 
 - **AP Nadza**: Run an open dataset on the server to create a reference dataset for group statistics with patient groups
+  - Ilya suggested looking at the [Biswal et al. (2010)](www.pnas.org/cgi/doi/10.1073/pnas.0911855107) paper for a functional connectivity ground truth results
+  - Lea mentioned the [Marek et al. (2022)](https://www.nature.com/articles/s41586-022-04492-9) paper that suggests sample sizes larger than 2.000 might be necessary to uncover robust brain-behavior associations on a brain-wide scale
 
 ## 19.03.2024
 
