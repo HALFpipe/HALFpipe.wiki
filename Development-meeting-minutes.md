@@ -21,7 +21,7 @@
   * **AP Lea**: Edit Nadza's submission scripts
   * **AP Lea**: Send examples of SLURM scripts to Vi and Nadza
 
-- Nadza will run an open dataset on the server to create a reference dataset for group statistics with patient groups
+- **AP Nadza**: Run an open dataset on the server to create a reference dataset for group statistics with patient groups
 
 ## 19.03.2024
 
