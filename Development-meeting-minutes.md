@@ -8,11 +8,12 @@
 - **AP Lea**: Make a GitHub issue for the addition of NeuroMark and get in contact with Cyrus, assign to Vi.
 
 - Miquel's question about pediatric data and Emily's suggestion about subject space outputs
-  * Need to support lesion maps
-  * Allow the selection of different templates and this should be a decision that the user can make
-  * In this case, all atlases/seed masks/dual regression networks need to be in template space already
-  * Implementation to be decided
+  * Miquel should have a look and try out if it works. If not, we will support using a different template. This has consequences for comparing to adolescents/adults, but at least it would allow comparisons within the age group.
+  * Emily's problem will be solved when we support lesion maps, because then the lesions will be masked out in template space.
+  * This means we need to allow the selection of different templates and this should be a decision that the user can make. In this case, all atlases/seed masks/dual regression networks need to be in template space already
   * Ilya suggests it would be good to allow the selection of 3mm resolution for preprocessed image outputs
+  * Implementation to be decided
+  * **AP Lea**: Respond to both queries
 
 ## 02.04.2024
 
