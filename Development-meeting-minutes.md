@@ -1,3 +1,8 @@
+## 16.04.2024
+
+### Agenda
+- Violeta will be back, so we will have a look at the consistency check and make a plan for the next steps.
+
 ## 09.04.2024
 
 - Tomáš showed a new input widget for selecting files with typing completion
@@ -5,7 +10,7 @@
 
 - Lea will attend the Nipreps Hackathon in Boston from the 15th to 18th of May
 
-- **AP Lea**: Make a GitHub issue for the addition of NeuroMark and get in contact with Cyrus, assign to Vi.
+- **AP Lea**: Make a GitHub issue for the addition of NeuroMark, assign to Vi. Get in contact with Cyrus.
 
 - Miquel's question about pediatric data and Emily's suggestion about subject space outputs
   * Miquel should have a look and try out if it works. If not, we will support using a different template. This has consequences for comparing to adolescents/adults, but at least it would allow comparisons within the age group.
