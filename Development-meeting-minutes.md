@@ -2,6 +2,7 @@
 
 Agenda
 - Miquel's question about pediatric data
+- Emily's suggestion about subject space outputs
 
 ## 02.04.2024
 
