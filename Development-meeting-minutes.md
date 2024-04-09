@@ -12,6 +12,7 @@
   * Allow the selection of different templates and this should be a decision that the user can make
   * In this case, all atlases/seed masks/dual regression networks need to be in template space already
   * Implementation to be decided
+  * Ilya suggests it would be good to allow the selection of 3mm resolution for preprocessed image outputs
 
 ## 02.04.2024
 
