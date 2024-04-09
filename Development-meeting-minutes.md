@@ -1,8 +1,17 @@
 ## 09.04.2024
 
-Agenda
-- Miquel's question about pediatric data
-- Emily's suggestion about subject space outputs
+- Tomáš showed a new input widget for selecting files with typing completion
+  * **AP Tomáš**: Use the `Tab` key for completion instead of of the `Shift+Right arrow` key combination
+
+- Lea will attend the Nipreps Hackathon in Boston from the 15th to 18th of May
+
+- **AP Lea**: Make a GitHub issue for the addition of NeuroMark and get in contact with Cyrus, assign to Vi.
+
+- Miquel's question about pediatric data and Emily's suggestion about subject space outputs
+  * Need to support lesion maps
+  * Allow the selection of different templates and this should be a decision that the user can make
+  * In this case, all atlases/seed masks/dual regression networks need to be in template space already
+  * Implementation to be decided
 
 ## 02.04.2024
 
