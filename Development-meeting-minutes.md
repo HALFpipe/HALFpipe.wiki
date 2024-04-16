@@ -1,3 +1,9 @@
+## 23.04.2024
+
+### Agenda
+
+- Charlotte Meinke has compared the reliability of [connectopic mapping](https://doi.org/10.1016/j.neuroimage.2017.06.075) between data that was processed with HALFpipe and data that was processed with the HCP pipeline. She finds an ICC for HALFpipe of 0.699, whereas the HCP pipelines have a much better ICC of 0.975. How can we investigate what is going on?
+
 ## 16.04.2024
 
 - Nadza has run a few subjects with `--keep all` and `--nipype-resource-monitor`, but these do not fix the issues
