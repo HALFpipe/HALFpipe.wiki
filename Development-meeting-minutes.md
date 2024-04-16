@@ -7,6 +7,8 @@
 
 - Tomáš showed a new input widget for selecting files with typing completion
   * **AP Tomáš**: Use the `Tab` key for completion instead of of the `Shift+Right arrow` key combination
+- Tomáš will continue working on the non-bids file input.
+* **AP Tomáš**: Tomáš will meet with Lea to discuss the multiprocessing toymodel and further steps for the multiprocessing plugin 
 
 - Lea will attend the Nipreps Hackathon in Boston from the 15th to 18th of May
 
