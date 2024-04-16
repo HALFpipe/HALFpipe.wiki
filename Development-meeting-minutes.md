@@ -1,7 +1,44 @@
 ## 16.04.2024
 
-### Agenda
-- Violeta will be back, so we will have a look at the consistency check and make a plan for the next steps.
+- Nadza has run a few subjects with `--keep all` and `--nipype-resource-monitor`, but these do not fix the issues
+  * Ilya suggested it would be good to run without ICA-AROMA entirely, to rule out that this is causing the memory issues
+  * Lea mentioned that due to the unusual setup of the cluster queues on Snellius, it may be a bigger project to ensure support for a complex multi-band dataset like ABCD
+  * **AP Lea**: Implement flag to disable ICA-AROMA entirely
+  * **AP Nadza**: Try different datasets (single- and multi-band) with both the current development version (with  and an older version to diagnose where the issue lies
+
+- Nadza will be starting with re-structuring the documentation.
+  * Priority will be to re-structure an update the README (fill in blanks and outdated sections) 
+  * Another goal is to convert the quality control manual into the Markdown format
+  * **AP Lea**: Go through support e-mails and compile a list of topics for FAQs
+
+- Tomáš met with Lea about the multiprocessing setup and discussed requirements for the final implementation. See [slides](https://docs.google.com/presentation/d/1MEQdk-Wvln04ZF8WONA8Z4Ii7TzMpZNINHcWB_d0Qyo/edit?usp=sharing)
+  * It's a bit tricky how to allocate workers while using system resources efficiently
+  * Architecture can be either a main loop assigning tasks to workers, or workers taking tasks from a central queue
+  * Which task is assigned next depends on available CPU cores, available memory and how many downstream connections does each node have
+  * Use simple greedy heuristic instead of graph theoretical algorithms
+  * **AP Tomáš**: Make a second toy model to see if the algorithm works, and then test it with real Nipype workflows
+
+- Tomáš has made progress with the file input widgets for the user interface. These widgets are quite difficult to implement, since they are not available in Textual
+  * Tomáš has implemented a `Context` object that produces the `spec.json` file
+  * **AP Tomáš**: Finish file input interface and show us next week
+  * Tomáš and Lea will meet next week to look at the code together
+
+- Violeta is back and working on the consistency checks
+  * Ilya suggested to use
+    - The tSNR image of the minimally preprocessed image to assess the impact of changes in fMRIPrep, 
+    - The tSNR image after all processing to assess changes in HALFpipe outputs
+  * Also use ALFF and fALFF images
+  * Currently the comparison between versions is implemented by visual comparison. Mean absolute difference and RMSE are calculated for images. Additional metrics might be
+    - Spatial dependence (see [Wang et al. 2023](https://doi.org/10.1101/2023.04.18.537240))
+    - Euclidean distance of difference
+    - Pattern of missing values/NaNs should be in the same place
+  * Tomáš suggested that there should be a binary output "pass or no pass"
+  * **AP Vi**: Run processing for more versions
+  * Lea will meet with Vi to figure out how to run and generate outputs for more versions
+
+- From last week
+  * **AP Lea**: Make issue for NeuroMark, which is an tool that provides an improved alternative to dual regression
+  * **AP Lea**: Respond to Emily
 
 ## 09.04.2024
 
@@ -18,7 +55,7 @@
   * Miquel should have a look and try out if it works. If not, we will support using a different template. This has consequences for comparing to adolescents/adults, but at least it would allow comparisons within the age group.
   * Emily's problem will be solved when we support lesion maps, because then the lesions will be masked out in template space.
   * This means we need to allow the selection of different templates and this should be a decision that the user can make. In this case, all atlases/seed masks/dual regression networks need to be in template space already
-  * Ilya suggests it would be good to allow the selection of 3mm resolution for preprocessed image outputs
+  * Ilya suggested it would be good to allow the selection of 3mm resolution for preprocessed image outputs
   * Implementation to be decided
   * **AP Lea**: Respond to both queries
 
