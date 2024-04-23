@@ -11,6 +11,14 @@
 
 - **AP Nadza**: Important to add to user manual: how different fieldmap meta-data must be specified in order to be read/processed correctly
 
+- Vi presented progress on the consistency test. She added the Yeo demarcations to the functional connectivity matrix comparison computed with Schaeffer400. She implemented the calculation to compare the pattern of NaNs in the two correlation matrixes, which is summarized in the the percentage of shared locations where missing values occur. She implemented a way to calculate the halfpipe TSNR image on the fly as part of the consistency test. **AP Vi:** Look into adding the additional metric of spatial dependence that Lea suggested.
+
+- Vi preprocessed three more subjects coming from the `adhd_200_neuroimage` dataset and the same subject that looked weird last week again. All of them had the problem that the EPI spatial normalization looked equally weird across them.
+  * **AP Vi:** run preprocessing again after doing `fslreorient2std` on the functional file to discover if that fixes it.
+  * **AP Vi:** Substitute the adhd participant in consistency test for one coming from a different dataset. (i.e. find a new 1.5T dataset, as we want the preprocessing to be the same for every participant and would not be as good to have ad hoc steps). **Suggestions for the dataset are welcome!**
+
+- Vi wrote a toy model for Snellius and then used the batch script written in the call with Lea to run halfpipe on one subject with 5-6 sessions. This resulted in the famous BrokenProcessPool issue. **AP Vi:** Send participant data and batch script to Tomas so he can replicate the error when troubleshooting this error. Try preprocessing in Snellius again either with only one session of the same subject or with a different one.
+
 ## 16.04.2024
 
 - Nadza has run a few subjects with `--keep all` and `--nipype-resource-monitor`, but these do not fix the issues
