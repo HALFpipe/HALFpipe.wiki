@@ -9,7 +9,7 @@
   * **AP Nadza**: run newest developmental version on ~100 subjects without ICA-AROMA, to check whether problems are due to melodic
 - Nadza identified the error in the files sent to Lea earlier in the week. It seems that when a condition does not exist for one subject (ex: in a TOL task there are no 4-step correct answers) the desc-contrast_matrix.tsv is empty, but no other warnings arise, so the rest of the processing proceeds without running the contrasts that use this regressor. 
 
-***
+- **AP Nadza**: Important to add to user manual: how different fieldmap meta-data must be specified in order to be read/processed correctly
 
 ## 16.04.2024
 
