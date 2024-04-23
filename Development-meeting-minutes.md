@@ -140,6 +140,10 @@ About the priority, there is a type of Queue called "PriorityQueue" which we can
 - Discussed plan for consistency metrics: Minimum working of `test_compare_consistency` should include atlas FC (non voxel-based feature) comparison and ReHo comparison (voxel-based feature).
 <img src="https://github.com/HALFpipe/HALFpipe/assets/82386207/89d996be-c3cc-48d3-af28-50d248f17caf" width="800" height="550">
 
+## Plan for consistency test
+1. Create a test that downloads 3 participants from 3 datasets and processes them. 
+1. Compare result with the reference results, which are manually preprocessed files with **HALFpipe 1.2.2**. Generate a consistency metric. 
+1. Add a GitHub Actions workflow that runs this on every push to `main` with a criterion for success
 
 ## 28.02.2024
 
