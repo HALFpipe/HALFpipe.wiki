@@ -5,9 +5,11 @@
 - Charlotte Meinke has compared the reliability of [connectopic mapping](https://doi.org/10.1016/j.neuroimage.2017.06.075) between data that was processed with HALFpipe and data that was processed with the HCP pipeline. She finds an ICC for HALFpipe of 0.699, whereas the HCP pipelines have a much better ICC of 0.975. How can we investigate what is going on?
 
 - Nadza has run older version 1.2.2 on Snellius on ~40 subjects without ICA-AROMA, and with "aroma_melodic_dim": 0
- * This largely succeeded with only two out-of-memory failures, seems that older version of HP is less memory-intensive
- * **AP Nadza**: run newest developmental version on ~100 subjects without ICA-AROMA, to check whether problems are due to melodic
+  * This largely succeeded with only two out-of-memory failures, seems that older version of HP is less memory-intensive
+  * **AP Nadza**: run newest developmental version on ~100 subjects without ICA-AROMA, to check whether problems are due to melodic
 - Nadza identified the error in the files sent to Lea earlier in the week. It seems that when a condition does not exist for one subject (ex: in a TOL task there are no 4-step correct answers) the desc-contrast_matrix.tsv is empty, but no other warnings arise, so the rest of the processing proceeds without running the contrasts that use this regressor. 
+
+***
 
 ## 16.04.2024
 
