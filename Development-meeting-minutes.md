@@ -1,9 +1,26 @@
 ## 30.04.2024
 
-### Agenda
+- Charlotte Meinke has compared the reliability of [connectopic mapping](https://doi.org/10.1016/j.neuroimage.2017.06.075) between data that was processed with HALFpipe and data that was processed with the HCP pipeline. She finds an ICC for HALFpipe of 0.699, whereas the HCP pipelines have a much better ICC of 0.975. We have decided that this is not something we need to investigate.
 
-- Charlotte Meinke has compared the reliability of [connectopic mapping](https://doi.org/10.1016/j.neuroimage.2017.06.075) between data that was processed with HALFpipe and data that was processed with the HCP pipeline. She finds an ICC for HALFpipe of 0.699, whereas the HCP pipelines have a much better ICC of 0.975. How can we investigate what is going on?
+- Nadza has encountered a crash related to `N4BiasFieldCorrection` that needs to be investigated
+  * **AP Nadza**: Submit the crash and screenshots of the input image as an issue on the HALFpipe repository
 
+- Lea has uploaded a branch that will allow users to completely disable ICA-AROMA by adding `"run_aroma": false"` to the `spec.json` file
+  * **AP Vi**: Check the [error message](https://github.com/HALFpipe/HALFpipe/actions/runs/8797555264/job/24142693319?pr=719) that occurs when trying to build the container
+
+- Vi found that running `fslreorient2std` does not fix the issue for the [ADHD-200 NeuroIMAGE](https://fcon_1000.projects.nitrc.org/indi/adhd200/) sample. We have decided to substitute it for [ds002422],m(https://openneuro.org/datasets/ds002422)
+  * **AP Vi**: Submit an issue with the input image, the result image, and which steps were done to fMRIPrep
+  * **AP Ilya**: Have a look at ADHD-200 NeuroIMAGE and maybe try running one subject in FSL
+
+- Vi has run HALFpipe for the same participant locally and on the Snellius cluster
+  * Some correlations changed by a magnitude of 0.8 or higher (calculated with a [Fisher z-transformation](https://en.wikipedia.org/wiki/Fisher_transformation)), which suggests that there is low consistency for some brain regions
+    * **AP Vi**: Have a look at the time courses to determine why this is happening
+  * **AP Vi**: Run the code a few times to see whether this difference is consistent
+
+- Tomáš has implemented a way to load data that is not in BIDS format for the new user interface
+![image](https://github.com/HALFpipe/HALFpipe/assets/789054/1ca9a297-d04a-484d-944d-3771528149d2)
+
+ 
 ## 23.04.2024
 
 - Nadza has run older version 1.2.2 on Snellius on ~40 subjects without ICA-AROMA, and with "aroma_melodic_dim": 0
@@ -20,6 +37,14 @@
   * **AP Vi:** Substitute the adhd participant in consistency test for one coming from a different dataset. (i.e. find a new 1.5T dataset, as we want the preprocessing to be the same for every participant and would not be as good to have ad hoc steps). **Suggestions for the dataset are welcome!**
 
 - Vi wrote a toy model for Snellius and then used the batch script written in the call with Lea to run halfpipe on one subject with 5-6 sessions. This resulted in the famous BrokenProcessPool issue. **AP Vi:** Send participant data and batch script to Tomas so he can replicate the error when troubleshooting this error. Try preprocessing in Snellius again either with only one session of the same subject or with a different one.
+
+- Tomáš has implemented a way to input data that is not in BIDS format for the new user interface. Data that is input fully will be indicated by a green border
+![image](https://github.com/HALFpipe/HALFpipe/assets/789054/76f5ddaa-07fe-48d6-8e99-e2659badbb5f)
+  * Lea mentioned that it is only necessary to ask for a metadata value if it is not already defined in the images/sidecar files. Otherwise the value should only be shown as a reference
+  * Tomáš has separated the slice timing options into a new "Preprocessing" tab
+  * Ilya mentioned that it's important to make users aware of inconsistent metadata values in the data and how this may cause problems down the line, especially if values can be overridden manually in the user interface. It needs to be added to the manual and maybe reflected in the user interface
+
+- 
 
 ## 16.04.2024
 
