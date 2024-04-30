@@ -18,9 +18,11 @@
   * **AP Vi**: Run the code a few times to see whether this difference is consistent
 
 - Tomáš has implemented a way to load data that is not in BIDS format for the new user interface
+  * Lea mentioned that the user interface only needs to ask for the metadata if it cannot be automatically discovered from the files. In that case, the user should be able to verify the value (or values) and modify them if they are incorrect.
+  * Ilya mentioned that if images with different scan parameters are loaded at the same time, then it's important to make the user aware of that (display all values and the count). In the documentation, it also needs to be clear that overriding values manually may lead to problems when only part of the dataset should be overridden. 
+ 
 ![image](https://github.com/HALFpipe/HALFpipe/assets/789054/1ca9a297-d04a-484d-944d-3771528149d2)
 
- 
 ## 23.04.2024
 
 - Nadza has run older version 1.2.2 on Snellius on ~40 subjects without ICA-AROMA, and with "aroma_melodic_dim": 0
