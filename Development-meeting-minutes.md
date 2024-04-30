@@ -1,8 +1,10 @@
-## 23.04.2024
+## 30.04.2024
 
 ### Agenda
 
 - Charlotte Meinke has compared the reliability of [connectopic mapping](https://doi.org/10.1016/j.neuroimage.2017.06.075) between data that was processed with HALFpipe and data that was processed with the HCP pipeline. She finds an ICC for HALFpipe of 0.699, whereas the HCP pipelines have a much better ICC of 0.975. How can we investigate what is going on?
+
+## 23.04.2024
 
 - Nadza has run older version 1.2.2 on Snellius on ~40 subjects without ICA-AROMA, and with "aroma_melodic_dim": 0
   * This largely succeeded with only two out-of-memory failures, seems that older version of HP is less memory-intensive
