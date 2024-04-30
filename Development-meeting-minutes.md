@@ -19,9 +19,10 @@
 
 - Tomáš has implemented a way to load data that is not in BIDS format for the new user interface
   * Lea mentioned that the user interface only needs to ask for the metadata if it cannot be automatically discovered from the files. In that case, the user should be able to verify the value (or values) and modify them if they are incorrect.
+  * Tomáš has separated the slice timing options into a new "Preprocessing" tab
   * Ilya mentioned that if images with different scan parameters are loaded at the same time, then it's important to make the user aware of that (display all values and the count). In the documentation, it also needs to be clear that overriding values manually may lead to problems when only part of the dataset should be overridden. 
  
-![image](https://github.com/HALFpipe/HALFpipe/assets/789054/1ca9a297-d04a-484d-944d-3771528149d2)
+![image](https://github.com/HALFpipe/HALFpipe/assets/789054/76f5ddaa-07fe-48d6-8e99-e2659badbb5f)
 
 ## 23.04.2024
 
@@ -41,12 +42,6 @@
 - Vi wrote a toy model for Snellius and then used the batch script written in the call with Lea to run halfpipe on one subject with 5-6 sessions. This resulted in the famous BrokenProcessPool issue. **AP Vi:** Send participant data and batch script to Tomas so he can replicate the error when troubleshooting this error. Try preprocessing in Snellius again either with only one session of the same subject or with a different one.
 
 - Tomáš has implemented a way to input data that is not in BIDS format for the new user interface. Data that is input fully will be indicated by a green border
-![image](https://github.com/HALFpipe/HALFpipe/assets/789054/76f5ddaa-07fe-48d6-8e99-e2659badbb5f)
-  * Lea mentioned that it is only necessary to ask for a metadata value if it is not already defined in the images/sidecar files. Otherwise the value should only be shown as a reference
-  * Tomáš has separated the slice timing options into a new "Preprocessing" tab
-  * Ilya mentioned that it's important to make users aware of inconsistent metadata values in the data and how this may cause problems down the line, especially if values can be overridden manually in the user interface. It needs to be added to the manual and maybe reflected in the user interface
-
-- 
 
 ## 16.04.2024
 
