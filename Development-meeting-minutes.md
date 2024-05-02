@@ -1,3 +1,7 @@
+## 07.05.2024
+
+- How top deal with group level workflow
+
 ## 30.04.2024
 
 - Charlotte Meinke has compared the reliability of [connectopic mapping](https://doi.org/10.1016/j.neuroimage.2017.06.075) between data that was processed with HALFpipe and data that was processed with the HCP pipeline. She finds an ICC for HALFpipe of 0.699, whereas the HCP pipelines have a much better ICC of 0.975. We have decided that this is not something we need to investigate.
