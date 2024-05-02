@@ -1,6 +1,6 @@
 ## 07.05.2024
 
-- How top deal with group level workflow
+- How to deal with group level workflow. We need to document it and, remove legacy code from HALFpipe
 
 ## 30.04.2024
 
