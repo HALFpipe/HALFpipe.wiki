@@ -2,6 +2,14 @@
 
 - How to deal with group level workflow. We need to document it and, remove legacy code from HALFpipe
 
+- Vi wrote a for loop to iterate through the different combinations. She ran into memory problems both in Node _smooth0 and Node melodic and fixed them by increasing the hardcoded timeout in pytest and allocating more memory to the batch script in Snellius. The way that the loop was written generated issues due to the impossibility of assigning different files to the same BIDS path. This lead to a series of warnings of the kind  [ `WARNING] to_fileobj: Skipping unsupported file "/tmp/pytest-of-root/pytest-0/test_extraction_dataset0_0/comb1/derivatives/halfpipe/sub-13192/ses-NOT3GEM001/func/task-rest/sub-13192_ses-NOT3GEM001_task-rest_feature-seedCorr_seed-pcc_stat-dof_statmap.nii.gz" because {'suffix': ['Unsupported value: statmap']} (resolve.py:85)` and to output that was not interpretable. This was fixed by re-implementing the way loop was written.
+  * **AP Vi&Lea**: Meet tomorrow to check out code, improve the efficiency on how to repeatedly iterate combinations on the same subject, and set up a plan on how to run each of these combinations ~100 times.
+
+- Vi is starting to face storage issues in her computer. We need to find a more sustainable way to store the current outputs from the test and also the future outputs.
+  * **AP Lea**: Email the appropriate person in the US to ask for a spot in their server.
+  * **AP Vi**: Research how complicated would be to apply for space in Snellius.
+
+
 ## 30.04.2024
 
 - Charlotte Meinke has compared the reliability of [connectopic mapping](https://doi.org/10.1016/j.neuroimage.2017.06.075) between data that was processed with HALFpipe and data that was processed with the HCP pipeline. She finds an ICC for HALFpipe of 0.699, whereas the HCP pipelines have a much better ICC of 0.975. We have decided that this is not something we need to investigate.
