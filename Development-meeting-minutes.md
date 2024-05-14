@@ -1,3 +1,16 @@
+## 14.05.2024
+
+- Vi submitted a [fmriprep issue](https://github.com/nipreps/fmriprep/issues/3286) on the bad registration with ADHD dataset. 
+  * **AP Lea**: Send invitation to the fmriprep mattermost?
+
+- Vi presented results obtained from all ICA and confound combinations, except for the option with no confounds. Vi, Ilya and Lea discussed additional checks that are possible (such as plotting the range of absolute differences) and discussed the meaningfulness of the range of variation in the correlations. 
+  * **AP Vi**: Update presentation to add results of runs without any confound removal. 
+
+- Vi & Lea met to refactor code snd make it more efficient last week. After some adaptations the new implementation now runs for `opts.nipype_run_plugin = "Simple"`, but setting it to `"MultiProc"` lead to `BrokenProcessPool` error in Vi's host computer. Additionally, looping through the results in the derivatives does not work with the `BIDSIndex` class.
+  * **AP Vi**: Try running code for MultiProc setting in Snellius.  
+  * **AP Vi**: Fix problems to look in the derivatives folder with `BIDSIndex` and set up logic to zip desired files for one participant.
+  * **AP Vi&Lea**:  Meet up to think of most optimal architecture changes to run the ~100 times iteration of the test.
+
 ## 07.05.2024
 
 - How to deal with group level workflow. We need to document it and, remove legacy code from HALFpipe
