@@ -1,3 +1,9 @@
+## 21.05.2024
+
+### Agenda
+
+- Dummy scan removal maybe doesn't work https://github.com/HALFpipe/HALFpipe/discussions/723
+
 ## 14.05.2024
 
 - Vi submitted a [fmriprep issue](https://github.com/nipreps/fmriprep/issues/3286) on the bad registration with ADHD dataset. 
