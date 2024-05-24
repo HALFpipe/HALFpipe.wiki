@@ -5,7 +5,7 @@
 - Dummy scan removal maybe doesn't work https://github.com/HALFpipe/HALFpipe/discussions/723
 
 - Vi did one run with all types of test settings using `MultiProc` plug-in in Snellius. This took 1:43h with one dataset. Decided to submit the same batch script 100 times to parallelize the tasks in the future, and also increase the number of datasets. In terms of which files to put in the zip, we decided to keep the tsnr image after fmriprep only, to avoid having one tsnr image per test setting.
-  * **AP Vi**: Features are stored in `./pytest-0/pcc_mask1/Subject_13192_features.zip` instead of non-hidden location. Do some fixes: (1) Change location of output directory and (2) include timestamp and dataset into zip name (such as `ds-00000_sub-1242_time-20240518`).
+  * **AP Vi**: Features are stored in `./pytest-0/pcc_mask1/Subject_13192_features.zip`. Do some fixes: (1) Change location of output directory and (2) include timestamp and dataset into zip name (such as `ds-00000_sub-1242_time-20240518`).
   * **AP Vi**: Take another participant from another dataset and run both in Snellius.
   * **AP Vi**: Refactor the code outside of the test framework and make it a command of Halfpipe. Meet with Lea to discuss technical details.
 
