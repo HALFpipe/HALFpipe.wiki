@@ -1,5 +1,17 @@
 ## 21.05.2024
 
+
+Hi team! I took some notes of last meeting, but mainly of my part so please complete this if there is anything missing.
+
+- Tomas presented updates on the UI project. We discussed how right now we cannot use different initial volume removal or slice timing settings for different features because of a limitation in Halfpipe.
+
+  * **AP Vi**: Search for a dataset that contains `SliceTiming` info for Tomas. 
+  * **AP Everyone**: Prepare some logos that can be made into stickers for next session. Find a dataset that includes a robust group difference and a correlation with a behaviour.
+
+- Vi presented consistency results including a new participant and got started with the 100 iterations for the two subjects. One iteration with two subjects takes 04:35h (on_harmony and sleepy_brain datasets), one iteration that includes the multiband dataset takes 6.35h (on_harmony and emory datasets). Currently experiencing some problems with the scheduler as it leaves my jobs in priority nodes but they don't get started (looks like the scheduled nodes might be idle).
+  * **AP Vi**: Look into Snellius documentation, perhaps choose a different partition.
+  * **AP Vi**: Start thinking and prototyping how to aggregate the results of the iteration. Lea proposed looking into this [option](https://github.com/verificarlo/significantdigits) for metrics.
+
 ### Agenda
 
 - Dummy scan removal maybe doesn't work https://github.com/HALFpipe/HALFpipe/discussions/723
