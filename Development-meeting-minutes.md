@@ -1,5 +1,5 @@
-## 21.05.2024
 
+## 28.05.2024
 
 Hi team! I took some notes of last meeting, but mainly of my part so please complete this if there is anything missing.
 
@@ -11,6 +11,8 @@ Hi team! I took some notes of last meeting, but mainly of my part so please comp
 - Vi presented consistency results including a new participant and got started with the 100 iterations for the two subjects. One iteration with two subjects takes 04:35h (on_harmony and sleepy_brain datasets), one iteration that includes the multiband dataset takes 6.35h (on_harmony and emory datasets). Currently experiencing some problems with the scheduler as it leaves my jobs in priority nodes but they don't get started (looks like the scheduled nodes might be idle).
   * **AP Vi**: Look into Snellius documentation, perhaps choose a different partition.
   * **AP Vi**: Start thinking and prototyping how to aggregate the results of the iteration. Lea proposed looking into this [option](https://github.com/verificarlo/significantdigits) for metrics.
+
+## 21.05.2024
 
 ### Agenda
 
