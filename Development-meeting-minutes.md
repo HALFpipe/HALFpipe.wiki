@@ -1,3 +1,13 @@
+## 10.07.2024
+
+Ilya and Vi meeting only. Vi has finished collecting data for all four participants (yay). We discussed that going forward, when we update fmriprep, we will only test for consistency in the settings without ICA-AROMA enabled (i.e. in the settings with normal distributions). The tests for the settings with ICA-AROMA enabled will follow in the future probably in the shape of a paper. Vi started implementing a way to do the consistency check by splitting the data in two distributions with 70 and 30 of the iterations we already have and creating the code for an independent t-test between these distributions. Vi created a visualisation of the test results with all cells that were not significant being transparent, and the cells for which the test was significant with a gradient of the p-values. The test results already look a bit weird, even for the Gaussian distributions. This might be because an independent t-test is not the right statistical test for this as the distributions are not really independent, but a dependent (paired) t-test would also not be correct.
+
+  * **AP Vi**: Look for the correct statistical test to run. We also discussed wether we can make the test based on a 0.2 jump in effect size.
+  * **AP Vi**: Comment `SignificantDigits.ipynb` notebook properly to facilitate pick-up of the ICA-AROMA testing in the future.
+  * **AP Ilya**: Check Bayesian version of t-test with the values of the distributions for one of the cells to see if they match.
+
+Next week Vi is on holiday. Will be back in the week of 22 of July and from then we will go heads with the update of fmriprep.
+
 
 ## 28.05.2024
 
