@@ -1,6 +1,10 @@
 ## 16.07.2024
 
-- Nadza has written a draft for the group level section of the README page
+Ilya, Lea and Nadza meeting only. Nadza wrote a draft for the group level user interface, output, and command section of the README page. Went through Lea's feedback on draft and discussed priorities for the documentation.
+
+  * **AP Nadza**: Work in Wiki rather than branches. Add sections on: running/rerunning/adding models and workflow components after initial runs, FAQ, example covariates file, rs-fMRI UI tree, mcar/heterogeneity output. Finally, create for next meeting a list of priorities and key goals/wishes from a user perspective.
+
+Weeks that Nadza will work on documentation: 8th July, 5th Aug, 9th Sept, 7th Oct, 4th Nov, 2nd Dec. Nadza will join HP development meetings on 16 July, 13 Aug, 17 Sept, 15 Oct, 12 Nov, and 10 Dec. Nadza may contact/meet with Lea during the above weeks as well to check any outstanding issues.
 
 ## 09.07.2024
 
