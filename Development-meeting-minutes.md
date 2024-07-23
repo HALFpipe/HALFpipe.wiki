@@ -4,7 +4,7 @@ Ilya, Lea and Vi meeting only. Discussed next steps for fmriprep update: first w
 
   * **AP Vi**: Fix pre-commit PR [#718](https://github.com/HALFpipe/HALFpipe/pull/718). Both pre-commit.ci and build is failing.
   * **AP Vi**: Leave implementation of statistical consistency check for later, and focus on getting a complete conda build with current fmriprep for the next weeks. 
-  * **AP Lea**: Review Vi's PR [#704](https://github.com/HALFpipe/HALFpipe/pull/704) (prioritary) and old [#677](https://github.com/HALFpipe/HALFpipe/pull/677). Merge into main once review is passed to facilitate Vi's workflow. 
+  * **AP Lea**: Review Vi's PR [#708](https://github.com/HALFpipe/HALFpipe/pull/708) (prioritary) and old [#677](https://github.com/HALFpipe/HALFpipe/pull/677). Merge into main once review is passed to facilitate Vi's workflow. 
   * **AP Lea**: In a few weeks, have a look at the data and the KS results we already got in [SignificantDigits](https://github.com/HALFpipe/connectome_variability/blob/main/SignificantDigits.ipynb).
 
 
