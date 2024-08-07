@@ -18,7 +18,7 @@ Ilya, Lea and Nadza meeting only. Nadza wrote a draft for the group level user i
 
   * **AP Nadza**: Work in Wiki rather than branches. Add sections on: running/rerunning/adding models and workflow components after initial runs, FAQ, example covariates file, rs-fMRI UI tree, mcar/heterogeneity output. Finally, create for next meeting a list of priorities and key goals/wishes from a user perspective.
 
-Weeks that Nadza will work on documentation: 8th July, 5th Aug, 9th Sept, 7th Oct, 4th Nov, 2nd Dec. Nadza will join HP development meetings on 16 July, 13 Aug, 17 Sept, 15 Oct, 12 Nov, and 10 Dec. Nadza may contact/meet with Lea during the above weeks as well to check any outstanding issues.
+Weeks that Nadza will work on documentation: 8th July, 5th Aug, 9th Sept, 7th Oct, 4th Nov, 2nd Dec. Nadza will join HP development meetings on 16 July, 20 Aug, 17 Sept, 15 Oct, 12 Nov, and 10 Dec. Nadza may contact/meet with Lea during the above weeks as well to check any outstanding issues.
 
 ## 09.07.2024
 
