@@ -1,3 +1,11 @@
+## 09/05/2024.
+
+Vi and Lea met twice. Pre-commit issue and other dependency update problems were stemming from an update in ANTs that is now resolved, so PRs can be merged. BadZipFile error remains to be an ephemeral issue so more investigation is needed. A full build with *conda* that passes tests is now ready to be merged at [#704](https://github.com/HALFpipe/HALFpipe/pull/704). Vi and Lea discussed how to best approach the update and decided on generating multiple recipes of fmriprep (and its dependencies), starting by the latest one available). 
+
+- AP Lea: Decide whether it is necessary to proceed with erasing `install-requirements.sh`, `requirements.txt`  and refactoring the `Dockerfile` before we can start the update. 
+- AP Vi: Start new branch when `conda_nii` is merged and start updating requirements.
+- AP Vi: Finalise names in `test_consistency` branch and merge.
+
 ## 23.07.2024
 
 Ilya, Lea and Vi meeting only. Discussed next steps for fmriprep update: first we need to be able to build completely with conda in the current versions of our dependencies, then start upgrade by changing version numbers in recipes and seeing what breaks. Runtime dependencies for the packages built with conda recipes need to be explicitly mentioned. Discussed how to establish the statistical test for the distributions without ICA: KS test, KL divergence, the rule of thumb with effect size jump, and the approach Lea and Ilya followed in "Evaluating the replicability, specificity, and generalizability of connectome fingerprints" are options. After update is done, we need to choose on one of the already existing methods or devise our own and motivate it.
