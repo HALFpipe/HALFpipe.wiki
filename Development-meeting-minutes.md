@@ -1,4 +1,9 @@
-## 09/05/2024.
+## 14.08.2024
+
+- AP Tomáš: Add a unit test to make sure UI modules can be loaded
+- AP Tomáš: Add dependencies for new UI to `requirements.in`
+
+## 09.08.2024
 
 Vi and Lea met twice. Pre-commit issue and other dependency update problems were stemming from an update in ANTs that is now resolved, so PRs can be merged. BadZipFile error remains to be an ephemeral issue so more investigation is needed. A full build with *conda* that passes tests is now ready to be merged at [#704](https://github.com/HALFpipe/HALFpipe/pull/704). Vi and Lea discussed how to best approach the update and decided on generating multiple recipes of fmriprep (and its dependencies), starting by the latest one available). 
 
