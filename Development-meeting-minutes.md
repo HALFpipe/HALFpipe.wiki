@@ -1,6 +1,6 @@
 ## 21.08.2024
 
-Vi, Lea, Ilya & Nadza present. For README page, Nadza integrated Lea's feedback on group level user interface and output, and continue working on group-level command documentation. 
+Vi, Lea, Ilya & Nadza present. For README page, Nadza integrated Lea's feedback on group level user interface and output, and continued working on group-level command documentation. 
 
 Priorities for the documentation currently are:
 1. Finish main README page so nothing is missing or outdated
