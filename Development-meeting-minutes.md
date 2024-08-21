@@ -1,3 +1,18 @@
+## 21.08.2024
+
+Vi, Lea, Ilya & Nadza present. For README page, Nadza integrated Lea's feedback on group level user interface and output, and continue working on group-level command documentation. 
+
+Priorities for the documentation currently are:
+1. Finish main README page so nothing is missing or outdated
+
+2. Add to README via wiki pages the following:
+> 1. How to start container: including flags to use, how to download across different servers, use of HPCs, and how to control memory usage and processing power.
+> 2. Expected format for inputs: examples of onset files, covariate files, json sidecars, what minimum information is needed depending on what imaging data is being processed.
+> 3. What to expect from outputs: files that are output and their interpretation, how to open for inspection, how to quality control including what metrics to pay close(r) attention to.
+> 4. How to deal with failed runs: re-running, adding subjects,features, models, or other workflow components, when to re-start entire processing vs when to add to existing processing.
+> 5. How to troubleshoot (FAQ or list of common issues) as well as examples of other's work: scripts to ex. create onsets or run group-levels
+
+
 ## 14.08.2024
 
 - AP Tomáš: Add a unit test to make sure UI modules can be loaded
