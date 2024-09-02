@@ -1,3 +1,14 @@
+## 02.09.2024
+
+- Tomáš has implemented support for loading in a non-BIDS spec-file
+- **AP Tomáš and Lea**: Have a look at unit test for new UI
+- Violeta has finished a container build with fMRIPrep version 24, but there are many import errors
+- **AP Violeta**: Make draft pull request for upgrading fMRIPrep
+- **AP Ilya**: Review aCompCor usage recommendations in the literature to make sure that we have implemented it correctly
+- We discussed how to improve the BrokenProcessPool situation.
+  * Add a better error message
+  * See if we can diagnose which exact step causes this error most often (ICA-AROMA?) and if we can replace that with a more efficient command
+
 ## 21.08.2024
 
 Vi, Lea, Ilya & Nadza present. For README page, Nadza integrated Lea's feedback on group level user interface and output, and continued working on group-level command documentation. 
@@ -11,7 +22,6 @@ Priorities for the documentation currently are:
 > 3. What to expect from outputs: files that are output and their interpretation, how to open for inspection, how to quality control including what metrics to pay close(r) attention to.
 > 4. How to deal with failed runs: re-running, adding subjects,features, models, or other workflow components, when to re-start entire processing vs when to add to existing processing.
 > 5. How to troubleshoot (FAQ or list of common issues) as well as examples of other's work: scripts to ex. create onsets or run group-levels
-
 
 ## 14.08.2024
 
