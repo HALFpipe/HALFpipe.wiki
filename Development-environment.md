@@ -8,6 +8,7 @@ conda create --yes \
     --channel "https://conda.fmri.science" \
     --channel "https://fsl.fmrib.ox.ac.uk/fsldownloads/fslconda/public" \
     halfpipe
+```
 
 2. Activate the environment
 ```bash
