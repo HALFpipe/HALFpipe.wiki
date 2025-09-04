@@ -1,36 +1,26 @@
 ## Using a conda environment
 
-1. Configure `conda` to use `conda-forge` as the main channel by creating a `.condarc` file in your home directory
+1. Create the environment
 ```bash
-cat <<EOF > ~/.condarc
-channels:
-  - conda-forge
-EOF
-```
-2. Create the environment
-```bash
-mamba create --channel conda-forge --name halfpipe \
-    "mamba" "python=3.11" "pip" "gdb" "nodejs" "gsl" "boa" "conda-verify"
-```
-3. Activate the environment
+conda create --yes \
+    --name "halfpipe" \
+    --channel "conda-forge" \
+    --channel "https://conda.fmri.science" \
+    --channel "https://fsl.fmrib.ox.ac.uk/fsldownloads/fslconda/public" \
+    halfpipe
+
+2. Activate the environment
 ```bash
 conda activate halfpipe
 ```
-4. Download the HALFpipe code
+
+3. Download the HALFpipe code
 ```bash
 git clone https://github.com/HALFpipe/HALFpipe.git halfpipe
 cd halfpipe
 ```
-5. Build the R math library
-```bash
-conda mambabuild --channel conda-forge recipes/rmath
-mamba install rmath --use-local
-```
-6. Install dependencies
-```bash
-./install-requirements.sh --requirements-file requirements.txt
-```
-7. Install HALFpipe
+
+4. Install HALFpipe
 ```bash
 pip install --no-deps --editable .
 ```
