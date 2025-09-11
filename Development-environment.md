@@ -1,12 +1,11 @@
-NOTE: Halfpipe only support linux/amd64 architecture!  
-Installation on arm64 (i.e. apple silicon) will fail with a message saying the halfpipe package can't be found.
+> NOTE: Halfpipe only support linux/amd64 architecture! Installation on arm64 (i.e. apple silicon) will fail with a message saying the halfpipe package can't be found.
 
 This documentation is being updated, here are several different ways to set up a development environment for halfpipe:
 
-# 1. Using a conda environment (outside the container)
-NOTE: [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html) is recommended as an alternative to `conda`. With `micromamba` installed, simply replace the `conda` commands below with `micromamba`.
+# 1. Using a conda environment (without the container)
+> NOTE: [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html) is recommended as an alternative to `conda`. With `micromamba` installed, simply replace the `conda` commands below with `micromamba`.
 
-NOTE: This will ONLY work if you are using an amd64 architecture! If you are using another architecture (mac with apple silicon or windows) you MUST use a container.
+> NOTE: This will ONLY work if you are using an amd64 architecture! If you are using another architecture (mac with apple silicon or windows) you MUST use a container.
 
 ### 1. Create the environment
 We create a `micromamba`/`conda` environment that installs `halfpipe` to manage the complex dependencies.
