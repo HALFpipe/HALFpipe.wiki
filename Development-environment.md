@@ -1,14 +1,13 @@
-> NOTE: Halfpipe only support linux/amd64 architecture! Installation on arm64 (i.e. apple silicon) will fail with a message saying the halfpipe package can't be found.
+This documentation is being updated, here are several different ways to set up a development environment for HALFpipe:
 
-This documentation is being updated, here are several different ways to set up a development environment for halfpipe:
+# 1. Light Installation
+This installation does not include all the dependencies necessary for `halfpipe` e.g. FSL. It is intended to be used for light development that does not require fully running the pipeline. As a result, not all features and tests will be supported. To access the full capabilities use the distributed container.
 
-# 1. Using a conda environment (without the container)
+## On amd64 architecture (without a container)
+### 1. Create the environment
 > NOTE: [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html) is recommended as an alternative to `conda`. With `micromamba` installed, simply replace the `conda` commands below with `micromamba`.
 
-> NOTE: This will ONLY work if you are using an amd64 architecture! If you are using another architecture (mac with apple silicon or windows) you MUST use a container.
-
-### 1. Create the environment
-We create a `micromamba`/`conda` environment that installs `halfpipe` to manage the complex dependencies.
+We create a `micromamba`/`conda` environment that installs HALFpipe to manage the complex dependencies.
 ```bash
 conda create --yes \
     --name "halfpipe" \
@@ -30,13 +29,24 @@ cd halfpipe
 ```
 
 ### 4. Install HALFpipe
-Now within the environment we install an editable version of `halfpipe` for development without dependencies (we already have them). `pip` overwrites the previously installed version.
+Now within the environment we install an editable version of HALFpipe for development without dependencies (we already have them from step 1).  
+`pip` overwrites the previously installed version.
 ```bash
 pip install --no-deps --editable .
 ```
+## On arm64/other architecture
+> NOTE: This has only been tested on apple silicon.  
 
-# 2. Run unit tests using Docker
+Since HALFpipe only supports amd64, we have to use a container to provide the platform translation. We recommend using VS Code for development within the container, see the introduction [here](https://code.visualstudio.com/docs/devcontainers/containers).
 
+(details to come)
+
+### 1. Pull a docker image with micromamba installed
+### 2. Run the docker image
+### 3. Follow the steps above for 'On amd64 architecture'
+
+# 2. Full Installation
+## Run unit tests using Docker
 ### 1. Open a shell in the container
 `docker run --rm --interactive --tty --volume="/Users/vi/halfpipe:/halfpipe" --entrypoint="bash" --platform="linux/amd64" fmri.science/halfpipe`
 ### 1. Install FreeSurfer license 
