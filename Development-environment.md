@@ -1,12 +1,13 @@
-NOTE: Halfpipe only support linux/amd64 architecture! 
+NOTE: Halfpipe only support linux/amd64 architecture!  
 Installation on arm64 (i.e. apple silicon) will fail with a message saying the halfpipe package can't be found.
 
 This documentation is being updated, here are several different ways to set up a development environment for halfpipe:
 
-## 1. Using a conda environment (outside the container)
+# 1. Using a conda environment (outside the container)
 NOTE: [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html) is recommended as an alternative to `conda`. With `micromamba` installed, simply replace the `conda` commands below with `micromamba`.
 
 ### 1. Create the environment
+We create a `micromamba`/`conda` environment that installs `halfpipe` to manage the complex dependencies.
 ```bash
 conda create --yes \
     --name "halfpipe" \
@@ -28,11 +29,12 @@ cd halfpipe
 ```
 
 ### 4. Install HALFpipe
+Now within the environment we install an editable version of `halfpipe` for development without dependencies (we already have them). `pip` overwrites the previously installed version.
 ```bash
 pip install --no-deps --editable .
 ```
 
-## Run unit tests using Docker
+# 2. Run unit tests using Docker
 
 ### 1. Open a shell in the container
 `docker run --rm --interactive --tty --volume="/Users/vi/halfpipe:/halfpipe" --entrypoint="bash" --platform="linux/amd64" fmri.science/halfpipe`
@@ -43,5 +45,5 @@ pip install --no-deps --editable .
 ### 1. Run tests
 `py.test tests/workflow`
 
-## Build custom conda packages using Docker
+# 3. Build custom conda packages using Docker
 1. `docker buildx build --tag="builder" --target="builder" --platform="linux/amd64" --load .`
