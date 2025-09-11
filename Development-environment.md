@@ -3,7 +3,7 @@ This documentation is being updated, here are several different ways to set up a
 # 1. Light Installation
 This installation does not include all the dependencies necessary for `halfpipe` e.g. FSL. It is intended to be used for light development that does not require fully running the pipeline. As a result, not all features and tests will be supported. To access the full capabilities use the distributed container.
 
-## On amd64 architecture (without a container)
+## On amd64 architecture (no container)
 ### 1. Create the environment
 > NOTE: [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html) is recommended as an alternative to `conda`. With `micromamba` installed, simply replace the `conda` commands below with `micromamba`.
 
@@ -34,7 +34,7 @@ Now within the environment we install an editable version of HALFpipe for develo
 ```bash
 pip install --no-deps --editable .
 ```
-## On arm64/other architecture
+## On arm64/other architecture (minimal container)
 > NOTE: This has only been tested on apple silicon.  
 
 Since HALFpipe only supports amd64, we have to use a container to provide the platform translation. We recommend using VS Code for development within the container, see the introduction [here](https://code.visualstudio.com/docs/devcontainers/containers).
@@ -45,7 +45,7 @@ Since HALFpipe only supports amd64, we have to use a container to provide the pl
 ### 2. Run the docker image
 ### 3. Follow the steps above for 'On amd64 architecture'
 
-# 2. Full Installation
+# 2. Full Installation (HALFpipe container)
 ## Run unit tests using Docker
 ### 1. Open a shell in the container
 `docker run --rm --interactive --tty --volume="/Users/vi/halfpipe:/halfpipe" --entrypoint="bash" --platform="linux/amd64" fmri.science/halfpipe`
