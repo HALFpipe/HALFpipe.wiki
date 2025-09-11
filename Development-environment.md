@@ -6,6 +6,8 @@ This documentation is being updated, here are several different ways to set up a
 # 1. Using a conda environment (outside the container)
 NOTE: [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html) is recommended as an alternative to `conda`. With `micromamba` installed, simply replace the `conda` commands below with `micromamba`.
 
+NOTE: This will ONLY work if you are using an amd64 architecture! If you are using another architecture (mac with apple silicon or windows) you MUST use a container.
+
 ### 1. Create the environment
 We create a `micromamba`/`conda` environment that installs `halfpipe` to manage the complex dependencies.
 ```bash
