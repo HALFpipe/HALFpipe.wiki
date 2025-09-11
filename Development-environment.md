@@ -6,7 +6,7 @@ This documentation is being updated, here are several different ways to set up a
 ## 1. Using a conda environment (outside the container)
 NOTE: [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html) is recommended as an alternative to `conda`. With `micromamba` installed, simply replace the `conda` commands below with `micromamba`.
 
-# 1. Create the environment
+### 1. Create the environment
 ```bash
 conda create --yes \
     --name "halfpipe" \
@@ -16,31 +16,31 @@ conda create --yes \
     halfpipe
 ```
 
-# 2. Activate the environment
+### 2. Activate the environment
 ```bash
 conda activate halfpipe
 ```
 
-# 3. Download the HALFpipe code
+### 3. Download the HALFpipe code
 ```bash
 git clone https://github.com/HALFpipe/HALFpipe.git halfpipe
 cd halfpipe
 ```
 
-# 4. Install HALFpipe
+### 4. Install HALFpipe
 ```bash
 pip install --no-deps --editable .
 ```
 
 ## Run unit tests using Docker
 
-# 1. Open a shell in the container
+### 1. Open a shell in the container
 `docker run --rm --interactive --tty --volume="/Users/vi/halfpipe:/halfpipe" --entrypoint="bash" --platform="linux/amd64" fmri.science/halfpipe`
-# 1. Install FreeSurfer license 
+### 1. Install FreeSurfer license 
 `echo "bGVhLndhbGxlckBjaGFyaXRlLmRlCjI3OTk5CiAqQ2R5NnNBR1BoQWlrCiBGU2t2cmduNFc0UXhRCg==" | base64 --decode > $FREESURFER_HOME/license.txt`
-# 1. Go to source code folder 
+### 1. Go to source code folder 
 `cd /halfpipe`
-# 1. Run tests
+### 1. Run tests
 `py.test tests/workflow`
 
 ## Build custom conda packages using Docker
