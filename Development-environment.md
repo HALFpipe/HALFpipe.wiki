@@ -1,4 +1,4 @@
-This documentation is being updated, here are several different ways to set up a development environment for HALFpipe:
+Here are some instructions for setting up a development environment for HALFpipe for different use cases. In most situations, we recommend using VS Code for development within a container, see the introduction [here](https://code.visualstudio.com/docs/devcontainers/containers).
 
 # 1. Light Installation
 This installation does not include all the dependencies necessary for `halfpipe` e.g. FSL. It is intended to be used for light development that does not require fully running the pipeline. As a result, not all features and tests will be supported. To access the full capabilities use the distributed container.
@@ -32,7 +32,7 @@ pip install --no-deps --editable .
 ## On arm64/other architecture (minimal container)
 > NOTE: This has only been tested on apple silicon.  
 
-Since HALFpipe only supports amd64, we have to use a container to provide the platform translation. We recommend using VS Code for development within the container, see the introduction [here](https://code.visualstudio.com/docs/devcontainers/containers).
+Since HALFpipe only supports amd64, we have to use a container to provide the platform translation. 
 
 ### 1. Pull a docker image with micromamba installed
 ```bash
@@ -55,7 +55,7 @@ Use `micromamba` as the command.
 We download the latest version of the container for development, this will always be named `latest` in dockerhub and is not necessarily equivalent to the current stable release.
 
 ```bash
-docker pull halfpipe/halfpipe:latest
+docker pull --platform linux/amd64 halfpipe/halfpipe:latest
 ```
 
 ### 2. Run the container
