@@ -86,5 +86,5 @@ cd /halfpipe
 py.test tests/workflows/
 ```
 
-# 3. Build custom conda packages using Docker
-1. `docker buildx build --tag="builder" --target="builder" --platform="linux/amd64" --load .`
+# 3. Build custom Docker container
+1. `docker buildx build --platform="linux/amd64" --load .`
