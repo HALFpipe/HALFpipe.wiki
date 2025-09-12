@@ -70,7 +70,7 @@ echo "bGVhLndhbGxlckBjaGFyaXRlLmRlCjI3OTk5CiAqQ2R5NnNBR1BoQWlrCiBGU2t2cmduNFc0UX
 ```
 
 ### 4. Install editable HALFpipe
-Now within the environment we download the HALFpipe code from github and use `pip` to install it as editable. This overwrites the previously installed version, and we specify installation without dependencies since we already have them from step 1.
+Now within the container we download the HALFpipe code from github and use `pip` to install it as editable. This overwrites the previously installed version, and we specify installation without dependencies since we already have them from the container.
 ```bash
 git clone https://github.com/HALFpipe/HALFpipe.git
 cd HALFpipe
