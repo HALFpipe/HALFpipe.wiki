@@ -87,4 +87,4 @@ py.test tests/workflows/
 ```
 
 # 3. Build custom Docker container
-1. `docker buildx build --platform="linux/amd64" --load .`
+1. `docker buildx build --platform="linux/amd64" --tag="halfpipe/halfpipe" --progress="plain" --load .`
