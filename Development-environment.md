@@ -108,3 +108,13 @@ Running this command will produce an image that will be stored by Docker where i
 ```bash
 docker buildx build --platform linux/amd64 -t halfpipe/halfpipe:YOUR_TAG .
 ```
+
+### 3. Run the new image
+Check the image exists:
+```bash
+docker image ls
+```
+Then you can run your new image!
+```bash
+docker run --rm -it --entrypoint bash --platform linux/amd64 halfpipe/halfpipe:YOUR_TAG
+```
