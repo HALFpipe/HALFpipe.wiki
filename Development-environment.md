@@ -53,15 +53,38 @@ docker run --rm -it --platform linux/amd64 mambaorg/micromamba
 Use `micromamba` as the command.
 
 # 2. Full Installation (HALFpipe container)
-## Run unit tests using Docker
-### 1. Open a shell in the container
-`docker run --rm --interactive --tty --volume="/Users/vi/halfpipe:/halfpipe" --entrypoint="bash" --platform="linux/amd64" fmri.science/halfpipe`
-### 1. Install FreeSurfer license 
-`echo "bGVhLndhbGxlckBjaGFyaXRlLmRlCjI3OTk5CiAqQ2R5NnNBR1BoQWlrCiBGU2t2cmduNFc0UXhRCg==" | base64 --decode > $FREESURFER_HOME/license.txt`
-### 1. Go to source code folder 
-`cd /halfpipe`
-### 1. Run tests
-`py.test tests/workflow`
+
+### 1. Download the HALFpipe container
+> NOTE: This is requires ~24 GB of space.
+```bash
+docker pull halfpipe/halfpipe
+```
+
+### 2. Download the HALFpipe code
+```bash
+git clone https://github.com/HALFpipe/HALFpipe.git halfpipe
+```
+
+### 3. Open a shell in the container
+We mount the folder `$PWD/halfpipe` where we downloaded the HALFpipe code above to a location `/halfpipe` within the container, giving the container access to those files.
+```bash
+docker run --rm -it --tty --volume $PWD/halfpipe:/halfpipe --entrypoint bash --platform linux/amd64 halfpipe/halfpipe
+```
+
+### 4. Install the FreeSurfer license 
+```bash
+echo "bGVhLndhbGxlckBjaGFyaXRlLmRlCjI3OTk5CiAqQ2R5NnNBR1BoQWlrCiBGU2t2cmduNFc0UXhRCg==" | base64 --decode > $FREESURFER_HOME/license.txt
+```
+
+### 5. Go to the source code folder 
+```bash
+cd /halfpipe
+```
+
+### 6. Run unit tests
+```bash
+py.test tests/workflows/
+```
 
 # 3. Build custom conda packages using Docker
 1. `docker buildx build --tag="builder" --target="builder" --platform="linux/amd64" --load .`
