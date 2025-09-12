@@ -39,11 +39,18 @@ pip install --no-deps --editable .
 
 Since HALFpipe only supports amd64, we have to use a container to provide the platform translation. We recommend using VS Code for development within the container, see the introduction [here](https://code.visualstudio.com/docs/devcontainers/containers).
 
-(details to come)
-
 ### 1. Pull a docker image with micromamba installed
+```bash
+docker pull mambaorg/micromamba:latest
+```
+
 ### 2. Run the docker image
+```bash
+docker run --rm -it --platform linux/amd64 mambaorg/micromamba
+```
+
 ### 3. Follow the steps above for 'On amd64 architecture'
+Use `micromamba` as the command.
 
 # 2. Full Installation (HALFpipe container)
 ## Run unit tests using Docker
