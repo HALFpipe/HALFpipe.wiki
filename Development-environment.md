@@ -22,16 +22,11 @@ conda create --yes \
 conda activate halfpipe
 ```
 
-### 3. Download the HALFpipe code
+### 3. Install editable HALFpipe
+Now within the environment we download the HALFpipe code from github and use `pip` to install it as editable. This overwrites the previously installed version, and we specify installation without dependencies since we already have them from step 1.
 ```bash
 git clone https://github.com/HALFpipe/HALFpipe.git
 cd HALFpipe
-```
-
-### 4. Install HALFpipe
-Now within the environment we install an editable version of HALFpipe for development without dependencies (we already have them from step 1).  
-`pip` overwrites the previously installed version.
-```bash
 pip install --no-deps --editable .
 ```
 ## On arm64/other architecture (minimal container)
@@ -63,29 +58,26 @@ We download the latest version of the container for development, this will alway
 docker pull halfpipe/halfpipe:latest
 ```
 
-### 2. Download the HALFpipe code
+### 2. Run the container
+We pass the `--entrypoint bash` flag to open a terminal in the container rather than accessing the UI.
 ```bash
-git clone https://github.com/HALFpipe/HALFpipe.git
-cd HALFpipe
+docker run --rm -it --entrypoint bash --platform linux/amd64 halfpipe/halfpipe
 ```
 
-### 3. Open a shell in the container
-We mount the folder `$PWD` where we downloaded the HALFpipe code above to a location `/HALFpipe` within the container, giving the container access to those files.
-```bash
-docker run --rm -it --volume $PWD:/HALFpipe --entrypoint bash --platform linux/amd64 halfpipe/halfpipe
-```
-
-### 4. Install the FreeSurfer license 
+### 3. Install the FreeSurfer license 
 ```bash
 echo "bGVhLndhbGxlckBjaGFyaXRlLmRlCjI3OTk5CiAqQ2R5NnNBR1BoQWlrCiBGU2t2cmduNFc0UXhRCg==" | base64 --decode > $FREESURFER_HOME/license.txt
 ```
 
-### 5. Go to the source code folder 
+### 4. Install editable HALFpipe
+Now within the environment we download the HALFpipe code from github and use `pip` to install it as editable. This overwrites the previously installed version, and we specify installation without dependencies since we already have them from step 1.
 ```bash
-cd /HALFpipe
+git clone https://github.com/HALFpipe/HALFpipe.git
+cd HALFpipe
+pip install --no-deps --editable .
 ```
 
-### 6. Run unit tests
+### 5. Run unit tests
 ```bash
 py.test tests/workflows/
 ```
