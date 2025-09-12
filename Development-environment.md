@@ -82,5 +82,29 @@ pip install --no-deps --editable .
 py.test tests/workflows/
 ```
 
-# 3. Build custom Docker container
-1. `docker buildx build --platform="linux/amd64" --tag="halfpipe/halfpipe" --progress="plain" --load .`
+# 3. Extending the HALFpipe container
+Say you want to add a feature that uses a package that is not installed in the `halfpipe/halfpipe:latest`. In order to work on that feature without having to install the package every time you run the container you will have to build a new docker image. Remember, docker images describe a particular environment that becomes interactive when we call `docker run [params] IMAGE` and generate the container. Whatever changes we make will vanish when that instance of the container exits (the original image is immutable).
+
+### 1. Make a Dockerfile
+First, make sure you are in the directory in which you want to create the file. A `Dockerfile` is a simple file (no extension) and docker expects it to be named `Dockerfile` - if you name it something else you will need to pass custom instructions when building the image later. You can create this file however you want, but follow along to do it directly from the terminal.
+
+```bash
+nano Dockerfile
+```
+This will open the `nano` text editor which you want to fill in as follows:
+> NOTE: replace `command install YOUR_PACKAGE` with the appropriate installation commands! e.g. `pip install brainspace`
+```
+FROM halfpipe/halfpipe:latest
+
+RUN command install YOUR_PACKAGE
+```
+Use `Ctrl+O` to save the file and `Ctrl+X` to exit `nano`.
+
+### 2. Build the Docker image
+Running this command will produce an image that will be stored by Docker where it keeps images locally (i.e. not in your current directory). We're not worried about sharing this image with collaborators and pushing to Dockerhub yet so simply name it how you want. The `.` at the end of the command says we want to use the `Dockerfile` at the current location to build the image.
+
+> NOTE: Replace `YOUR_TAG` with something descriptive!
+
+```bash
+docker buildx build --platform linux/amd64 -t halfpipe/halfpipe:YOUR_TAG .
+```
