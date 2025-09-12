@@ -24,8 +24,8 @@ conda activate halfpipe
 
 ### 3. Download the HALFpipe code
 ```bash
-git clone https://github.com/HALFpipe/HALFpipe.git halfpipe
-cd halfpipe
+git clone https://github.com/HALFpipe/HALFpipe.git
+cd HALFpipe
 ```
 
 ### 4. Install HALFpipe
@@ -56,19 +56,23 @@ Use `micromamba` as the command.
 
 ### 1. Download the HALFpipe container
 > NOTE: This is requires ~24 GB of space.
+
+We download the latest version of the container for development, this will always be named `latest` in dockerhub and is not necessarily equivalent to the current stable release.
+
 ```bash
-docker pull halfpipe/halfpipe
+docker pull halfpipe/halfpipe:latest
 ```
 
 ### 2. Download the HALFpipe code
 ```bash
-git clone https://github.com/HALFpipe/HALFpipe.git halfpipe
+git clone https://github.com/HALFpipe/HALFpipe.git
+cd HALFpipe
 ```
 
 ### 3. Open a shell in the container
-We mount the folder `$PWD/halfpipe` where we downloaded the HALFpipe code above to a location `/halfpipe` within the container, giving the container access to those files.
+We mount the folder `$PWD` where we downloaded the HALFpipe code above to a location `/HALFpipe` within the container, giving the container access to those files.
 ```bash
-docker run --rm -it --tty --volume $PWD/halfpipe:/halfpipe --entrypoint bash --platform linux/amd64 halfpipe/halfpipe
+docker run --rm -it --volume $PWD:/HALFpipe --entrypoint bash --platform linux/amd64 halfpipe/halfpipe
 ```
 
 ### 4. Install the FreeSurfer license 
@@ -78,7 +82,7 @@ echo "bGVhLndhbGxlckBjaGFyaXRlLmRlCjI3OTk5CiAqQ2R5NnNBR1BoQWlrCiBGU2t2cmduNFc0UX
 
 ### 5. Go to the source code folder 
 ```bash
-cd /halfpipe
+cd /HALFpipe
 ```
 
 ### 6. Run unit tests
