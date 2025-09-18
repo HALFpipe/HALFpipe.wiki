@@ -82,7 +82,8 @@ pip install --no-deps --editable .
 py.test tests/workflows/
 ```
 
-# 3. Extending the HALFpipe container
+<!-- COMMENTED OUT BC NOT WORKING
+ # 3. Extending the HALFpipe container
 Say you want to add a feature that uses a package that is not installed in the `halfpipe/halfpipe:latest`. In order to work on that feature without having to install the package every time you run the container you will have to build a new docker image. Remember, docker images describe a particular environment that becomes interactive when we call `docker run [params] IMAGE` and generate the container. Whatever changes we make will vanish when that instance of the container exits (the original image is immutable).
 
 ### 1. Make a Dockerfile
@@ -120,3 +121,4 @@ Then you can run your new image!
 ```bash
 docker run --rm -it --entrypoint bash --platform linux/amd64 halfpipe/halfpipe:YOUR_TAG
 ```
+-->
