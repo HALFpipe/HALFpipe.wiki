@@ -96,6 +96,8 @@ This will open the `nano` text editor which you want to fill in as follows:
 ```
 FROM halfpipe/halfpipe:latest
 
+USER root
+
 RUN command install YOUR_PACKAGE
 ```
 Use `Ctrl+O` to save the file and `Ctrl+X` to exit `nano`.
