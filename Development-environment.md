@@ -58,26 +58,41 @@ We download the latest version of the container for development, this will alway
 docker pull --platform linux/amd64 halfpipe/halfpipe:latest
 ```
 
-### 2. Run the container
-We pass the `--entrypoint bash` flag to open a terminal in the container rather than accessing the UI.
+### 2. Download the HALFpipe code
+We recommend having the HALFpipe code on your local system and then mounting this file location to the container, in this set up if the container crashes during development the changes will be saved locally even if they have not yet been pushed to Github.
 ```bash
-docker run --rm -it --entrypoint bash --platform linux/amd64 halfpipe/halfpipe
+cd path/to/your/workdir
+git clone https://github.com/HALFpipe/HALFpipe.git
 ```
 
-### 3. Install the FreeSurfer license 
+### 3. Run the container
+We pass the `--entrypoint bash` flag to open a terminal in the container rather than accessing the UI.
+> NOTE: The argument following the `-v` flag mounts the folder at path before the `:` on your local machine to the path after the `:` in the container. You could name this whatever you want, here we assume you would want to name it the same thing.
+```bash
+docker run --rm -it --entrypoint bash --platform linux/amd64 -v path/to/your/workdir:/workdir halfpipe/halfpipe
+```
+
+### 4. Install the FreeSurfer license 
 ```bash
 echo "bGVhLndhbGxlckBjaGFyaXRlLmRlCjI3OTk5CiAqQ2R5NnNBR1BoQWlrCiBGU2t2cmduNFc0UXhRCg==" | base64 --decode > $FREESURFER_HOME/license.txt
 ```
 
-### 4. Install editable HALFpipe
+### 5. Install editable HALFpipe
 Now within the container we download the HALFpipe code from github and use `pip` to install it as editable. This overwrites the previously installed version, and we specify installation without dependencies since we already have them from the container.
+> NOTE: The path to the HALFpipe code `/workdir/HALFpipe` will depend on what you named your workdir and where you put it in the container (see steps 2 & 3).
 ```bash
-git clone https://github.com/HALFpipe/HALFpipe.git
-cd HALFpipe
+cd /workdir/HALFpipe
 pip install --no-deps --editable .
 ```
 
-### 5. Run unit tests
+### 6. Update git configuration
+By default, the container will set the git credentials as HALFpipe which isn't useful for collaborative development - so it needs to be updated with your information.
+```bash
+git config --local user.email your@email.com
+git config --local user.name "Your Name"
+```
+
+### 7. Run unit tests
 ```bash
 py.test tests/workflows/
 ```
