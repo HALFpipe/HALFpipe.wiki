@@ -155,7 +155,7 @@ Host nc* ng* nl*
 
 > NOTE: Compute Canada has specific nodes set aside for interactive jobs that are 3 hours and less, requesting a job under that time means you will probably get a node close to right away. Requesting a longer interactive job might take hours/unknown amount of time.
 
-In a seperate terminal on your chosen compute canada cluster use [salloc](https://docs.alliancecan.ca/wiki/Visual_Studio_Code) and keep track of the `NODE_ID` of the interactive node when you are connected e.g:
+In a seperate terminal on narval use [salloc](https://docs.alliancecan.ca/wiki/Visual_Studio_Code) and keep track of the `NODE_ID` of the interactive node when you are connected e.g:
 ```
 $ salloc --time=1:0:0 --mem-per-cpu=3G --ntasks=1 --account=def-your_supervisor
 salloc: Granted job allocation 1234567
