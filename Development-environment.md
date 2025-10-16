@@ -1,6 +1,8 @@
 Here are some instructions for setting up a development environment for HALFpipe for different use cases. In most situations, we recommend using VS Code for development within a container, see the introduction [here](https://code.visualstudio.com/docs/devcontainers/containers).
 
-# 1. Light Installation
+# Local Development
+
+## 1. Light Installation
 This installation does not include all the dependencies necessary for `halfpipe` e.g. FSL. It is intended to be used for light development that does not require fully running the pipeline. As a result, not all features and tests will be supported. To access the full capabilities use the distributed container.
 
 ## On amd64 architecture (no container)
@@ -47,7 +49,7 @@ docker run --rm -it --platform linux/amd64 mambaorg/micromamba
 ### 3. Follow the steps above for 'On amd64 architecture'
 Use `micromamba` as the command.
 
-# 2. Full Installation (HALFpipe container)
+## 2. Full Installation (HALFpipe container)
 
 ### 1. Download the HALFpipe container
 > NOTE: This is requires ~24 GB of space.
@@ -137,3 +139,48 @@ Then you can run your new image!
 docker run --rm -it --entrypoint bash --platform linux/amd64 halfpipe/halfpipe:YOUR_TAG
 ```
 -->
+
+# Compute Canada
+> NOTE: WIP incomplete documentation, updating as I learn how to dev on compute canada interactive nodes. See [Compute Canada documentation](https://docs.alliancecan.ca/wiki/Visual_Studio_Code). We are using narval throughout this documentation.
+1. Update your SSH config
+
+Add the following lines to your ssh config file  ~/.ssh/config
+> NOTE: This seems like its meant to manage the SSH jumping to the interactive node for you, it did not work for me but I will leave it here for the time being.
+```
+Host nc* ng* nl*
+  ProxyJump narval
+  User your_username
+```
+2. Request an interactive node
+
+> NOTE: Compute Canada has specific nodes set aside for interactive jobs that are 3 hours and less, requesting a job under that time means you will probably get a node close to right away. Requesting a longer interactive job might take hours/unknown amount of time.
+
+In a seperate terminal on your chosen compute canada cluster use [salloc](https://docs.alliancecan.ca/wiki/Visual_Studio_Code) and keep track of the `NODE_ID` of the interactive node when you are connected e.g:
+```
+$ salloc --time=1:0:0 --mem-per-cpu=3G --ntasks=1 --account=def-your_supervisor
+salloc: Granted job allocation 1234567
+salloc: Nodes NODE_ID are ready for job
+```
+
+3. Connect VS Code to the narval
+
+In VSCode, start a new remote session with the name of the allocated compute node:
+- Press F1 or Ctrl+Shift+P to start the command prompt > in the Command Palette.
+- Start typing Remote and select Remote-SSH: Connect to Host... > Remote-SSH: Connect to Host...
+- Connect to narval.
+> NOTE: You can interact w/ compute canada's two factor authentification through the same command palette box.
+> TODO: I already had narval as a host for VS Code remote so am not totally sure how to set this up will update.
+
+4. Connect VS Code to the interactive node
+Open a terminal in VS Code (should be on narval):
+```bash
+ssh your_username@NODE_ID
+```
+
+> TODO: SSH Tunneling from interactive node to have internet & github access, singularity version of dev instructions
+
+X. Close your node
+```
+$ exit            # terminate the allocation
+salloc: Relinquishing job allocation 1234567
+```
