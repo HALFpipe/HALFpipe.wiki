@@ -157,7 +157,7 @@ Host nc* ng* nl*
 
 In a seperate terminal on narval use [salloc](https://docs.alliancecan.ca/wiki/Visual_Studio_Code) and keep track of the `NODE_ID` of the interactive node when you are connected e.g:
 ```
-$ salloc --time=1:0:0 --mem-per-cpu=3G --ntasks=1 --account=def-your_supervisor
+$ salloc --time=3:0:0 --mem-per-cpu=16G --ntasks=1 --account=def-your_supervisor
 salloc: Granted job allocation 1234567
 salloc: Nodes NODE_ID are ready for job
 ```
