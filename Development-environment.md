@@ -1,8 +1,8 @@
 Here are some instructions for setting up a development environment for HALFpipe for different use cases. In most situations, we recommend using VS Code for development within a container, see the introduction [here](https://code.visualstudio.com/docs/devcontainers/containers).
 
-# Local Development
+# 1. Local Development
 
-## 1. Light Installation
+## A. Light Installation
 This installation does not include all the dependencies necessary for `halfpipe` e.g. FSL. It is intended to be used for light development that does not require fully running the pipeline. As a result, not all features and tests will be supported. To access the full capabilities use the distributed container.
 
 ## On amd64 architecture (no container)
@@ -49,7 +49,7 @@ docker run --rm -it --platform linux/amd64 mambaorg/micromamba
 ### 3. Follow the steps above for 'On amd64 architecture'
 Use `micromamba` as the command.
 
-## 2. Full Installation (HALFpipe container)
+## B. Full Installation (HALFpipe container)
 
 ### 1. Download the HALFpipe container
 > NOTE: This is requires ~24 GB of space.
@@ -140,9 +140,22 @@ docker run --rm -it --entrypoint bash --platform linux/amd64 halfpipe/halfpipe:Y
 ```
 -->
 
-# Compute Canada
+# 2. Compute Canada
 > NOTE: WIP incomplete documentation, updating as I learn how to dev on compute canada interactive nodes. See [Compute Canada documentation](https://docs.alliancecan.ca/wiki/Visual_Studio_Code). We are using narval throughout this documentation.
-1. Update your SSH config
+
+### 1. Download HALFpipe container and code
+On Compute Canada we use `apptainer` rather than docker for container management. Connect to narval and go to your working directory (referred to as `workdir` in these instructions) then load `apptainer` and download the container. This will create a `.sif` file of the container image in the location you run it.
+```bash
+module load apptainer
+apptainer pull docker://halfpipe/halfpipe:latest
+```
+Next download the HALFpipe code from github:
+```bash
+git clone https://github.com/HALFpipe/HALFpipe.git
+```
+
+<!--
+### 2. Update your SSH config
 
 Add the following lines to your ssh config file  ~/.ssh/config
 > NOTE: This seems like its meant to manage the SSH jumping to the interactive node for you, it did not work for me but I will leave it here for the time being.
@@ -151,7 +164,9 @@ Host nc* ng* nl*
   ProxyJump narval
   User your_username
 ```
-2. Request an interactive node
+-->
+
+### 2. Request an interactive node
 
 > NOTE: Compute Canada has specific nodes set aside for interactive jobs that are 3 hours and less, requesting a job under that time means you will probably get a node close to right away. Requesting a longer interactive job might take hours/unknown amount of time.
 
@@ -162,7 +177,7 @@ salloc: Granted job allocation 1234567
 salloc: Nodes NODE_ID are ready for job
 ```
 
-3. Connect VS Code to the narval
+### 3. Connect VS Code to narval
 
 In VSCode, start a new remote session with the name of the allocated compute node:
 - Press F1 or Ctrl+Shift+P to start the command prompt > in the Command Palette.
@@ -171,13 +186,26 @@ In VSCode, start a new remote session with the name of the allocated compute nod
 > NOTE: You can interact w/ compute canada's two factor authentification through the same command palette box.
 > TODO: I already had narval as a host for VS Code remote so am not totally sure how to set this up will update.
 
-4. Connect VS Code to the interactive node
+### 4. Connect VS Code to the interactive node
 Open a terminal in VS Code (should be on narval):
 ```bash
 ssh your_username@NODE_ID
 ```
 
-> TODO: SSH Tunneling from interactive node to have internet & github access, singularity version of dev instructions
+### 4. Run the container
+Navigate to your working directory, then open a terminal within the container (equivalent of using `docker run --entrypoint bash`).
+```bash
+module load apptainer
+apptainer shell --containall --bind ./:/workdir ./halfpipe_latest.sif
+```
+
+### 5. Install editable version of HALFpipe
+```bash
+cd /workdir/HALFpipe
+pip install --no-deps --editable .
+```
+
+> TODO: SSH Tunneling from interactive node to have internet & github access
 
 X. Close your node
 ```
