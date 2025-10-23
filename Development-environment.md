@@ -81,7 +81,7 @@ echo "bGVhLndhbGxlckBjaGFyaXRlLmRlCjI3OTk5CiAqQ2R5NnNBR1BoQWlrCiBGU2t2cmduNFc0UX
 
 ### 5. Install editable HALFpipe
 Now within the container we download the HALFpipe code from github and use `pip` to install it as editable. This overwrites the previously installed version, and we specify installation without dependencies since we already have them from the container.
-> NOTE: The path to the HALFpipe code `/YOUR_WORKDIR/HALFpipe` will depend on what you named YOUR_WORKDIR and where you put it in the container (see steps 2 & 3).
+> NOTE: The path to the HALFpipe code `/YOUR_WORKDIR/HALFpipe` will depend on what you named `YOUR_WORKDIR` and where you put it in the container (see steps 2 & 3).
 ```bash
 cd /YOUR_WORKDIR/HALFpipe
 pip install --no-deps --editable .
@@ -141,7 +141,7 @@ docker run --rm -it --entrypoint bash --platform linux/amd64 halfpipe/halfpipe:Y
 -->
 
 # 2. Compute Canada
-> NOTE: Compute Canada interactive nodes do NOT have internet access, so some tests or other features that require downloading resources might fail.
+> NOTE: Compute Canada interactive nodes do NOT have internet access, so some tests or other features that require downloading resources might fail. When developping using this method, be sure to include whatever test data or other files you need to access in `YOUR_WORKDIR`.
 
 See [Compute Canada documentation](https://docs.alliancecan.ca/wiki/Visual_Studio_Code). We are using narval throughout this documentation.
 
