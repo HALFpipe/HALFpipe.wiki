@@ -63,7 +63,7 @@ docker pull --platform linux/amd64 halfpipe/halfpipe:latest
 ### 2. Download the HALFpipe code
 We recommend having the HALFpipe code on your local system and then mounting this file location to the container, in this set up if the container crashes during development the changes will be saved locally even if they have not yet been pushed to Github.
 ```bash
-cd path/to/your/workdir
+cd path/to/YOUR_WORKDIR
 git clone https://github.com/HALFpipe/HALFpipe.git
 ```
 
@@ -71,7 +71,7 @@ git clone https://github.com/HALFpipe/HALFpipe.git
 We pass the `--entrypoint bash` flag to open a terminal in the container rather than accessing the UI.
 > NOTE: The argument following the `-v` flag mounts the folder at path before the `:` on your local machine to the path after the `:` in the container. You could name this whatever you want, here we assume you would want to name it the same thing.
 ```bash
-docker run --rm -it --entrypoint bash --platform linux/amd64 -v path/to/your/workdir:/workdir halfpipe/halfpipe
+docker run --rm -it --entrypoint bash --platform linux/amd64 -v path/to/YOUR_WORKDIR:/YOUR_WORKDIR halfpipe/halfpipe
 ```
 
 ### 4. Install the FreeSurfer license 
@@ -81,9 +81,9 @@ echo "bGVhLndhbGxlckBjaGFyaXRlLmRlCjI3OTk5CiAqQ2R5NnNBR1BoQWlrCiBGU2t2cmduNFc0UX
 
 ### 5. Install editable HALFpipe
 Now within the container we download the HALFpipe code from github and use `pip` to install it as editable. This overwrites the previously installed version, and we specify installation without dependencies since we already have them from the container.
-> NOTE: The path to the HALFpipe code `/workdir/HALFpipe` will depend on what you named your workdir and where you put it in the container (see steps 2 & 3).
+> NOTE: The path to the HALFpipe code `/YOUR_WORKDIR/HALFpipe` will depend on what you named YOUR_WORKDIR and where you put it in the container (see steps 2 & 3).
 ```bash
-cd /workdir/HALFpipe
+cd /YOUR_WORKDIR/HALFpipe
 pip install --no-deps --editable .
 ```
 
@@ -143,12 +143,22 @@ docker run --rm -it --entrypoint bash --platform linux/amd64 halfpipe/halfpipe:Y
 # 2. Compute Canada
 > NOTE: WIP incomplete documentation, updating as I learn how to dev on compute canada interactive nodes. See [Compute Canada documentation](https://docs.alliancecan.ca/wiki/Visual_Studio_Code). We are using narval throughout this documentation.
 
-### 1. Download HALFpipe container and code
-On Compute Canada we use `apptainer` rather than docker for container management. Connect to narval and navigate to your working directory (referred to as `workdir` in these instructions) then load `apptainer`. We have to build a writable version of the container for development, this will create a the container image (`halfpipe_latest_writable.sif`) in the location you run it. Warning - this step can be slow.
+### 1. Create a writable HALFpipe container using apptainer
+On Compute Canada we use `apptainer` rather than docker for container management. Connect to narval and navigate to your working directory (referred to as `YOUR_WORKDIR` in these instructions) then load `apptainer`. We have to build a writable version of the container for development, this will create a the container image (`halfpipe_latest_writable.sif`) in the location you run it. Warning - this step can be slow.
 ```bash
 module load apptainer
-apptainer build --sandbox halfpipe_latest_writable.sif docker://halfpipe/halfpipe:latest
+apptainer build --sandbox halfpipe_latest_writable docker://halfpipe/halfpipe:latest
 ```
+We have to manually create the bind points:
+```bash
+mkdir halfpipe_latest_writable/project
+mkdir halfpipe_latest_writable/scratch
+mkdir halfpipe_latest_writable/YOUR_WORKDIR
+mkdir -p halfpipe_latest_writable/lustre06/project
+mkdir -p halfpipe_latest_writable/lustre07/scratch
+```
+
+### 2. Download HALFpipe code
 Next download the HALFpipe code from github:
 ```bash
 git clone https://github.com/HALFpipe/HALFpipe.git
@@ -166,7 +176,7 @@ Host nc* ng* nl*
 ```
 -->
 
-### 2. Request an interactive node
+### 3. Request an interactive node
 
 > NOTE: Compute Canada has specific nodes set aside for interactive jobs that are 3 hours and less, requesting a job under that time means you will probably get a node close to right away. Requesting a longer interactive job might take hours/unknown amount of time.
 
@@ -177,7 +187,7 @@ salloc: Granted job allocation 1234567
 salloc: Nodes NODE_ID are ready for job
 ```
 
-### 3. Connect VS Code to the interactive node
+### 4. Connect VS Code to the interactive node
 
 In VSCode, start a new remote session and connect to narval:
 - Press F1 or Ctrl+Shift+P to start the command prompt > in the Command Palette.
@@ -192,17 +202,17 @@ Open a terminal in VS Code (should be on narval):
 ssh your_username@NODE_ID
 ```
 
-### 3. Run the container
+### 5. Run the container
 Navigate to your working directory, then open a terminal within the container (equivalent of using `docker run --entrypoint bash`).
 ```bash
 module load apptainer
-apptainer shell --containall --bind ./:/workdir ./halfpipe_latest.sif
+apptainer shell --writable --fakeroot --containall --bind ./:/halfpipe_dev ./halfpipe_latest.sif
 ```
 
-### 4. Install editable version of HALFpipe
+### 6. Install editable version of HALFpipe
 ```bash
-cd /workdir/HALFpipe
-pip install --no-deps --editable .
+cd /YOUR_WORKDIR/HALFpipe
+pip install --no-deps --no-index --no-build-isolation --editable .
 ```
 
 > TODO: SSH Tunneling from interactive node to have internet & github access
