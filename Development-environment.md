@@ -141,10 +141,12 @@ docker run --rm -it --entrypoint bash --platform linux/amd64 halfpipe/halfpipe:Y
 -->
 
 # 2. Compute Canada
-> NOTE: WIP incomplete documentation, updating as I learn how to dev on compute canada interactive nodes. See [Compute Canada documentation](https://docs.alliancecan.ca/wiki/Visual_Studio_Code). We are using narval throughout this documentation.
+> NOTE: Compute Canada interactive nodes do NOT have internet access, so some tests or other features that require downloading resources might fail.
+
+See [Compute Canada documentation](https://docs.alliancecan.ca/wiki/Visual_Studio_Code). We are using narval throughout this documentation.
 
 ### 1. Create a writable HALFpipe container using apptainer
-On Compute Canada we use `apptainer` rather than docker for container management. Connect to narval and navigate to your working directory (referred to as `YOUR_WORKDIR` in these instructions) then load `apptainer`. We have to build a writable version of the container for development, this will create a the container image (`halfpipe_latest_writable.sif`) in the location you run it. Warning - this step can be slow.
+On Compute Canada we use `apptainer` rather than docker for container management. Connect to narval and navigate to your working directory (referred to as `YOUR_WORKDIR` in these instructions) then load `apptainer`. We have to build a writable version of the container for development, this will create a sandbox directory (`halfpipe_latest_writable`) in the location you run it. Warning - this step can be slow.
 ```bash
 module load apptainer
 apptainer build --sandbox halfpipe_latest_writable docker://halfpipe/halfpipe:latest
@@ -215,10 +217,10 @@ cd /YOUR_WORKDIR/HALFpipe
 pip install --no-deps --no-index --no-build-isolation --editable .
 ```
 
-> TODO: SSH Tunneling from interactive node to have internet & github access
-
-X. Close your node
+### 7. Close your node
 ```
 $ exit            # terminate the allocation
 salloc: Relinquishing job allocation 1234567
 ```
+
+> TODO: SSH Tunneling from interactive node to have internet & github access?
