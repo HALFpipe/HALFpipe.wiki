@@ -177,29 +177,29 @@ salloc: Granted job allocation 1234567
 salloc: Nodes NODE_ID are ready for job
 ```
 
-### 3. Connect VS Code to narval
+### 3. Connect VS Code to the interactive node
 
-In VSCode, start a new remote session with the name of the allocated compute node:
+In VSCode, start a new remote session and connect to narval:
 - Press F1 or Ctrl+Shift+P to start the command prompt > in the Command Palette.
 - Start typing Remote and select Remote-SSH: Connect to Host... > Remote-SSH: Connect to Host...
 - Connect to narval.
 > NOTE: You can interact w/ compute canada's two factor authentification through the same command palette box.
 > TODO: I already had narval as a host for VS Code remote so am not totally sure how to set this up will update.
 
-### 4. Connect VS Code to the interactive node
+Next, connect to the interactive node
 Open a terminal in VS Code (should be on narval):
 ```bash
 ssh your_username@NODE_ID
 ```
 
-### 4. Run the container
+### 3. Run the container
 Navigate to your working directory, then open a terminal within the container (equivalent of using `docker run --entrypoint bash`).
 ```bash
 module load apptainer
 apptainer shell --containall --bind ./:/workdir ./halfpipe_latest.sif
 ```
 
-### 5. Install editable version of HALFpipe
+### 4. Install editable version of HALFpipe
 ```bash
 cd /workdir/HALFpipe
 pip install --no-deps --editable .
