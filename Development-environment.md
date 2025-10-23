@@ -144,10 +144,10 @@ docker run --rm -it --entrypoint bash --platform linux/amd64 halfpipe/halfpipe:Y
 > NOTE: WIP incomplete documentation, updating as I learn how to dev on compute canada interactive nodes. See [Compute Canada documentation](https://docs.alliancecan.ca/wiki/Visual_Studio_Code). We are using narval throughout this documentation.
 
 ### 1. Download HALFpipe container and code
-On Compute Canada we use `apptainer` rather than docker for container management. Connect to narval and go to your working directory (referred to as `workdir` in these instructions) then load `apptainer` and download the container. This will create a `.sif` file of the container image in the location you run it.
+On Compute Canada we use `apptainer` rather than docker for container management. Connect to narval and navigate to your working directory (referred to as `workdir` in these instructions) then load `apptainer`. We have to build a writable version of the container for development, this will create a the container image (`halfpipe_latest_writable.sif`) in the location you run it. Warning - this step can be slow.
 ```bash
 module load apptainer
-apptainer pull docker://halfpipe/halfpipe:latest
+apptainer build --sandbox halfpipe_latest_writable.sif docker://halfpipe/halfpipe:latest
 ```
 Next download the HALFpipe code from github:
 ```bash
