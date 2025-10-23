@@ -217,6 +217,17 @@ cd /YOUR_WORKDIR/HALFpipe
 pip install --no-deps --no-index --no-build-isolation --editable .
 ```
 
+### 7. Run tests
+Before running tests, its worthwhile to create a custom directory for pytest outputs for easier debugging (leaving the default directory makes it hard to find where exactly the outputs are). HALFpipe logs information for each workflow and node.
+```bash
+cd /YOUR_WORKDIR
+mkdir pytest_tmpdir
+```
+
+```bash
+pytest --basetemp=/YOUR_WORKDIR/pytest_tmpdir tests/workflows/
+```
+
 ### 7. Close your node
 ```
 $ exit            # terminate the allocation
