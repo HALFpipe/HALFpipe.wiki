@@ -206,7 +206,7 @@ ssh your_username@NODE_ID
 Navigate to your working directory, then open a terminal within the container (equivalent of using `docker run --entrypoint bash`).
 ```bash
 module load apptainer
-apptainer shell --writable --fakeroot --containall --bind ./:/halfpipe_dev ./halfpipe_latest.sif
+apptainer shell --writable --fakeroot --containall --bind ./:/halfpipe_dev halfpipe_latest_writable
 ```
 
 ### 6. Install editable version of HALFpipe
