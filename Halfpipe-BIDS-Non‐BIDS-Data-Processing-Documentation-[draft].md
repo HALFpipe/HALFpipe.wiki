@@ -2,33 +2,34 @@
 
 ## Overview
 
-This documentation explains the workflow and logic behind the `ResolvedSpec`, `Database`, `BidsDatabase`, and associated functions used in the Halfpipe pipeline for handling neuroimaging datasets. The key feature of this pipeline is its ability to handle **both BIDS-compliant and non-BIDS datasets**, and resolve relationships such as `IntendedFor` between functional and fieldmap images. It is basically how is the rawdata created in the working directory from the bids data file system or from non-BIDS file paterns.
+This documentation explains the workflow and logic behind the `ResolvedSpec`, `Database`, `BidsDatabase`, and associated functions used in the Halfpipe pipeline for handling neuroimaging datasets. The key feature of this pipeline is its ability to handle **both BIDS-compliant and non-BIDS datasets**, and resolve relationships such as `IntendedFor` between functional and fieldmap images. It is basically how is the rawdata directory in the working directory created from the bids data file system or from non-BIDS file paterns.
 
 **Main Responsibilities**
 
-- Its main responsibilities are:
 - Resolving input files from the spec (BIDS datasets or non-BIDS file patterns).
 - Indexing files and entities (tags, datatypes, associations) for fast querying.
 - Mapping resolved files to BIDS-compliant paths and assembling BIDS metadata.
 - Materializing a clean BIDS rawdata/ dataset used as input to downstream workflows.
 - Initializing a Nipype workflow for processing BOLD files and their associated field maps.
 
-**Key Components**
+**Key classes and functions**
 
 - **init_workflow**
 
     Orchestrates workflow initialization: loads the spec, builds the file databases, resolves BIDS mappings, generates the rawdata/ directory, and configures the Nipype workflow.
 
+- **Database**
+
+    Indexes resolved files by path and entity tags, manages metadata access, and provides query and association utilities used to match BOLD files with related fmap files.
+
 - **ResolvedSpec**
     
-    Resolves spec entries into concrete files by:
+    Ininiliazed from the 'Database' class, it resolves spec entries into concrete files by:
     - expanding non-BIDS glob patterns, or
 
     - indexing BIDS datasets via BIDSLayout, including metadata and IntendedFor inference.
 
-- **Database**
 
-    Indexes resolved files by path and entity tags, manages metadata access, and provides query and association utilities used to match BOLD files with related fmap files.
 
 - **BidsDatabase**
 
@@ -151,7 +152,7 @@ init_workflow
 
 ---
 ## 1. First step
-In base.py inside init_workflow:
+In `workflows/base.py` inside `init_workflow`:
 ```
 if not spec:
     spec = load_spec(workdir=workdir, path=spec_path)
@@ -163,7 +164,7 @@ database = Database(spec, bids_database_dir=bids_database_dir)
 
 - The Database is initialized using the loaded spec and an optional BIDS database directory.
 
-- During Database initialization, a ResolvedSpec object is created internally to resolve all files in the spec.
+- During Database initialization, a `ResolvedSpec` object is created internally to resolve all files in the spec.
 
 ResolvedSpec resolves files as follows:
 ```
@@ -176,6 +177,8 @@ Each fileobj from the spec is either:
 - Non-BIDS: resolved via glob patterns, filename tags are extracted, and File objects are created (_resolve_fileobj_with_tags), or
 
 - BIDS: resolved using a BIDSLayout, sidecar metadata is loaded, and IntendedFor rules are inferred (_resolve_bids).
+
+
 
 After this loop, ResolvedSpec contains all resolved File objects, which are then indexed by Database for tags, associations, and metadata access.'
 
@@ -190,33 +193,96 @@ For more details check the following section **ResolvedSpec**.
 
 ### What "Resolved" Means
 
+---
+
+## 3. ResolvedSpec: File Resolution and Tagging
+
+`ResolvedSpec` is responsible for converting the input `Spec` into a list of `File` objects with consistent metadata and tag dictionaries.
+
+### 3.1 Base Metadata
+
+- Base metadata can be provided directly in the `Spec` file objects.
+- `_resolve_bids` and `_resolve_fileobj_with_tags` merge base metadata with file-specific metadata.
+
+### 3.2 BIDS Resolution Logic
+
+- Loads all files using `BIDSLayout`.
+- Converts `BIDSFile` objects to `File` objects via `to_fileobj`.
+- Extracts `IntendedFor` metadata from fmap JSON sidecars.
+- Maps functional files (`func`) to fieldmaps (`fmap`) using `frozenset` tag comparisons:
+  - Builds `mappings` between entities: e.g., `(('task', 'musevent'), ('dir', 'PA'))`.
+  - Generates `intended_for_rules` for each fmap: `{ 'dir.PA': ['task.musevent', 'run.01', 'run.02', 'task.videvent'] }`.
+
+### 3.3 Non-BIDS Resolution Logic
+
+- Uses template-based matching to locate files and extract tags from filenames.
+- Resolves file paths and tags for later indexing.
+- Ensures all resolved files are available for database indexing.
+
+---
+
+## 4. Database: Indexing and Tag Management
+
+`Database` wraps a `ResolvedSpec` and provides fast lookup and filtering of files by tags.
+
+### 4.1 Index Construction
+
+- Each `File` is indexed by all its tags (`tags_by_filepaths`) and by entity-value pairs (`filepaths_by_tags`).
+- Handles special relationships from `IntendedFor` for fmap files:
+  - For each fmap entity, removes old tags and adds new tags for the intended functional files.
+
+### 4.2 Core Functionalities
+
+- `get(**filters)` → retrieve file paths matching specific tag-value pairs.
+- `filter(filepaths, **filters)` → subset of files filtered by entity-value conditions.
+- `associations(filepath, **filters)` → find files related to the input file based on shared entities and priorities.
+- `associations2(optional_tags, mandatory_tags)` → advanced associations considering optional and mandatory tag constraints.
+- `tagval(filepath, entity)` → get a single tag value.
+- `tagvaldict(entity)` → retrieve the mapping of tag values to file paths.
+- `tagvalset(entity, filepaths)` → get all observed tag values for an entity within optional file paths.
+- `multitagvalset(entitylist, filepaths, prune=True, min_set_size=1)` → get all multi-entity tag combinations across files, optionally pruning sparse entities.
+
+
+
 - **Resolution** is the process of turning abstract `Spec` file patterns into concrete files with fully populated tags and metadata.
-- Two main branches:
+- There are three main paths:
 
-1. **Non-BIDS**:  
-   - Expand `{tag}` placeholders in paths.
-   - Create a `File` object for each match.
-
-2. **BIDS**:
+1. **BIDS**:
    - Traverse the BIDS directory using `BIDSLayout`.
    - Extract sidecar metadata (e.g., IntendedFor, phase-encoding directions).
    - Map fieldmaps to functional scans.
    - Generate fully tagged `File` objects that correspond to the BIDS dataset.
 
+2. **Direct File Resolution:**
+
+    - Condition: `len(get_entities_in_path(fileobj.path)) == 0 and fileobj.datatype != "bids"`
+    - The file is considered a single concrete file on disk.
+    - No expansion or globbing is performed.
+    - The file is added directly to fileobj_by_filepaths.
+    - Tags are taken directly from the spec; no further parsing is performed unless explicitly provided.
+    - Outcome: The file is immediately resolved and indexed as a File object.
+
+3. **Non-BIDS**:  
+   - Expand `{tag}` placeholders in paths.
+   - Create a `File` object for each match.
+
+
 ---
 
-## Overview
+## Details
+
+**Vocabulary:**
 
 - **Spec**: An abstract description of files, often with placeholders (`{sub}`, `{run}`, etc.) or patterns.
 
-ResolvedSpec: Produces concrete `File` objects from a Spec, filling in:  
+- **ResolvedSpec**: Produces concrete `File` objects from a Spec, filling in:  
 - **Actual file paths** – e.g., `sub-01/func/sub-01_task-rest_bold.nii.gz`  
 - **Tags parsed from the paths** – e.g., `{'sub':'01','task':'rest','datatype':'func','suffix':'bold'}`  
 - **File extensions** – e.g., `.nii.gz`  
 - **BIDS metadata** (if applicable) – e.g., `{'RepetitionTime': 2.0}`  
 - **Relationships** such as `IntendedFor` for fieldmaps – e.g., `fmap → func`  
 
-**Key responsibilities:**
+**Key responsibilities of the resolving process:**
 
 - Enumerate all files matching patterns in the spec.  
 - Parse tags from file paths.  
@@ -242,7 +308,7 @@ for fileobj in self.spec.files:
 Iterates over all File objects in the Spec.
 Immediately resolves each file or file pattern into one or more concrete File objects.
 
-Stores results in:
+Results of this are then stored in:
 
     fileobj_by_filepaths
 
@@ -255,6 +321,72 @@ File Resolution (resolve(fileobj))
 
 Resolution depends on whether the file path contains entities (placeholders) and/or is a BIDS dataset. There are three main paths:
 ## 1. BIDS Directory Resolution
+
+
+## 2. Initial Fork: BIDS vs Non-BIDS
+
+When a dataset is passed into the system, the first step is determining whether it is **already BIDS-compliant** or **non-BIDS**.
+
+### 2.1 Detection
+
+
+The detection of whether data is BIDS-compliant or not occurs primarily in the **`ResolvedSpec` class**, specifically in the **`resolve()` method**.
+
+**Workflow:**
+
+1. **Method:** `ResolvedSpec.resolve(fileobj: File) -> list[File]`  
+   **Input:** a `File` object, which may represent either a BIDS directory, a non-BIDS file, or a path template.
+
+2. **Step 1: Check for BIDS entities in the path**  
+   - Uses the helper function `get_entities_in_path(fileobj.path)`.
+   - **Interpretation of the result:**
+     - **Non-empty** → the path contains BIDS entities (like `sub`, `task`, `run`, `dir`) → the file appears to follow BIDS naming conventions (may be a single file or a template pattern).
+     - **Empty** → no BIDS entities are detected in the path. In this case, the following situations are possible:
+       1. The `fileobj` points to a **BIDS directory** (datatype might be `'bids'`) containing multiple files. The directory is scanned recursively using `BIDSLayout`.
+       2. The `fileobj` is a **non-BIDS file or template path** that does not follow standard BIDS naming, but will be matched with `tag_glob` and `tag_parse` to resolve actual files and extract tags.
+
+> **Note:** The empty result from `get_entities_in_path()` does **not automatically imply a non-BIDS dataset**, because it can also be a BIDS directory or a BIDS dataset that uses indirect path templates. This is why the `_resolve_bids()` vs `_resolve_fileobj_with_tags()` fork is critical: it interprets the context of the file beyond just entity detection.
+
+3. **Step 2: Fork based on the check**
+   - **BIDS directory (`datatype='bids'`)**  
+     - Calls **`_resolve_bids(fileobj)`**:
+       - Initializes a `BIDSLayout` to scan the directory.
+       - Converts all `BIDSFile` objects to internal `File` objects (`to_fileobj`).
+       - Reads `IntendedFor` from fmap sidecars and generates `mappings` between fieldmaps and functional scans.
+       - Adds these mappings to `File.intended_for` for downstream indexing.
+
+   - **Non-BIDS files**  
+     - Calls **`_resolve_fileobj_with_tags(fileobj)`**:
+       - Uses `tag_glob` and `tag_parse` to locate actual files.
+       - Extracts tags from filenames or templates.
+       - Constructs `File` objects with consistent `tags` and `metadata`.
+
+4. **Step 3: Store resolved files**  
+   - Both branches return a list of resolved `File` objects.
+   - These files are stored in:
+     - `self.fileobj_by_filepaths` → maps file paths to `File` objects.
+     - `self.fileobjs_by_specfilepaths` → maps the original spec path to the list of resolved files.
+
+**Summary:**  
+The `resolve()` method is the **initial fork point** that determines how files are processed. The BIDS/non-BIDS distinction affects:
+- Which internal method is called (`_resolve_bids` vs `_resolve_fileobj_with_tags`).
+- How metadata and tags are extracted.
+- How intended-for relationships are derived for fmap files.
+
+
+### 2.2 Branch Logic
+
+1. **BIDS directory (`datatype='bids'`)**
+   - `_resolve_bids(fileobj)` is called.
+   - Uses `pybids` (`BIDSLayout`) to enumerate files, extract metadata, and resolve `IntendedFor` mappings for fieldmaps.
+
+2. **Non-BIDS files**
+   - `_resolve_fileobj_with_tags(fileobj)` is called.
+   - Uses `tag_glob` and `tag_parse` to match files based on regular expressions or template paths.
+   - Generates `File` objects with associated tags from the filename or external metadata.
+
+This **fork** is critical because subsequent processing assumes that all files have `tags` and `metadata`, but the method to generate these differs depending on whether the data is BIDS or non-BIDS.
+
 
 Condition:
 
@@ -897,118 +1029,6 @@ For each set of files with identical BIDS tags:
     Each BOLD key maps to a list containing itself and associated anatomical/functional files.
 
 
-## 2. Initial Fork: BIDS vs Non-BIDS
-
-When a dataset is passed into the system, the first step is determining whether it is **already BIDS-compliant** or **non-BIDS**.
-
-### 2.1 Detection
-
-
-The detection of whether data is BIDS-compliant or not occurs primarily in the **`ResolvedSpec` class**, specifically in the **`resolve()` method**.
-
-**Workflow:**
-
-1. **Method:** `ResolvedSpec.resolve(fileobj: File) -> list[File]`  
-   **Input:** a `File` object, which may represent either a BIDS directory, a non-BIDS file, or a path template.
-
-2. **Step 1: Check for BIDS entities in the path**  
-   - Uses the helper function `get_entities_in_path(fileobj.path)`.
-   - **Interpretation of the result:**
-     - **Non-empty** → the path contains BIDS entities (like `sub`, `task`, `run`, `dir`) → the file appears to follow BIDS naming conventions (may be a single file or a template pattern).
-     - **Empty** → no BIDS entities are detected in the path. In this case, the following situations are possible:
-       1. The `fileobj` points to a **BIDS directory** (datatype might be `'bids'`) containing multiple files. The directory is scanned recursively using `BIDSLayout`.
-       2. The `fileobj` is a **non-BIDS file or template path** that does not follow standard BIDS naming, but will be matched with `tag_glob` and `tag_parse` to resolve actual files and extract tags.
-
-> **Note:** The empty result from `get_entities_in_path()` does **not automatically imply a non-BIDS dataset**, because it can also be a BIDS directory or a BIDS dataset that uses indirect path templates. This is why the `_resolve_bids()` vs `_resolve_fileobj_with_tags()` fork is critical: it interprets the context of the file beyond just entity detection.
-
-3. **Step 2: Fork based on the check**
-   - **BIDS directory (`datatype='bids'`)**  
-     - Calls **`_resolve_bids(fileobj)`**:
-       - Initializes a `BIDSLayout` to scan the directory.
-       - Converts all `BIDSFile` objects to internal `File` objects (`to_fileobj`).
-       - Reads `IntendedFor` from fmap sidecars and generates `mappings` between fieldmaps and functional scans.
-       - Adds these mappings to `File.intended_for` for downstream indexing.
-
-   - **Non-BIDS files**  
-     - Calls **`_resolve_fileobj_with_tags(fileobj)`**:
-       - Uses `tag_glob` and `tag_parse` to locate actual files.
-       - Extracts tags from filenames or templates.
-       - Constructs `File` objects with consistent `tags` and `metadata`.
-
-4. **Step 3: Store resolved files**  
-   - Both branches return a list of resolved `File` objects.
-   - These files are stored in:
-     - `self.fileobj_by_filepaths` → maps file paths to `File` objects.
-     - `self.fileobjs_by_specfilepaths` → maps the original spec path to the list of resolved files.
-
-**Summary:**  
-The `resolve()` method is the **initial fork point** that determines how files are processed. The BIDS/non-BIDS distinction affects:
-- Which internal method is called (`_resolve_bids` vs `_resolve_fileobj_with_tags`).
-- How metadata and tags are extracted.
-- How intended-for relationships are derived for fmap files.
-
-
-### 2.2 Branch Logic
-
-1. **BIDS directory (`datatype='bids'`)**
-   - `_resolve_bids(fileobj)` is called.
-   - Uses `pybids` (`BIDSLayout`) to enumerate files, extract metadata, and resolve `IntendedFor` mappings for fieldmaps.
-
-2. **Non-BIDS files**
-   - `_resolve_fileobj_with_tags(fileobj)` is called.
-   - Uses `tag_glob` and `tag_parse` to match files based on regular expressions or template paths.
-   - Generates `File` objects with associated tags from the filename or external metadata.
-
-This **fork** is critical because subsequent processing assumes that all files have `tags` and `metadata`, but the method to generate these differs depending on whether the data is BIDS or non-BIDS.
-
----
-
-## 3. ResolvedSpec: File Resolution and Tagging
-
-`ResolvedSpec` is responsible for converting the input `Spec` into a list of `File` objects with consistent metadata and tag dictionaries.
-
-### 3.1 Base Metadata
-
-- Base metadata can be provided directly in the `Spec` file objects.
-- `_resolve_bids` and `_resolve_fileobj_with_tags` merge base metadata with file-specific metadata.
-
-### 3.2 BIDS Resolution Logic
-
-- Loads all files using `BIDSLayout`.
-- Converts `BIDSFile` objects to `File` objects via `to_fileobj`.
-- Extracts `IntendedFor` metadata from fmap JSON sidecars.
-- Maps functional files (`func`) to fieldmaps (`fmap`) using `frozenset` tag comparisons:
-  - Builds `mappings` between entities: e.g., `(('task', 'musevent'), ('dir', 'PA'))`.
-  - Generates `intended_for_rules` for each fmap: `{ 'dir.PA': ['task.musevent', 'run.01', 'run.02', 'task.videvent'] }`.
-
-### 3.3 Non-BIDS Resolution Logic
-
-- Uses template-based matching to locate files and extract tags from filenames.
-- Resolves file paths and tags for later indexing.
-- Ensures all resolved files are available for database indexing.
-
----
-
-## 4. Database: Indexing and Tag Management
-
-`Database` wraps a `ResolvedSpec` and provides fast lookup and filtering of files by tags.
-
-### 4.1 Index Construction
-
-- Each `File` is indexed by all its tags (`tags_by_filepaths`) and by entity-value pairs (`filepaths_by_tags`).
-- Handles special relationships from `IntendedFor` for fmap files:
-  - For each fmap entity, removes old tags and adds new tags for the intended functional files.
-
-### 4.2 Core Functionalities
-
-- `get(**filters)` → retrieve file paths matching specific tag-value pairs.
-- `filter(filepaths, **filters)` → subset of files filtered by entity-value conditions.
-- `associations(filepath, **filters)` → find files related to the input file based on shared entities and priorities.
-- `associations2(optional_tags, mandatory_tags)` → advanced associations considering optional and mandatory tag constraints.
-- `tagval(filepath, entity)` → get a single tag value.
-- `tagvaldict(entity)` → retrieve the mapping of tag values to file paths.
-- `tagvalset(entity, filepaths)` → get all observed tag values for an entity within optional file paths.
-- `multitagvalset(entitylist, filepaths, prune=True, min_set_size=1)` → get all multi-entity tag combinations across files, optionally pruning sparse entities.
 
 ---
 
