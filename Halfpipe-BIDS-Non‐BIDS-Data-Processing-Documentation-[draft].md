@@ -191,63 +191,41 @@ For more details check the following section **ResolvedSpec**.
 
 ## Key Concepts
 
-### What "Resolved" Means
-
----
-
-## 3. ResolvedSpec: File Resolution and Tagging
-
-`ResolvedSpec` is responsible for converting the input `Spec` into a list of `File` objects with consistent metadata and tag dictionaries.
-
-### 3.1 Base Metadata
-
-- Base metadata can be provided directly in the `Spec` file objects.
-- `_resolve_bids` and `_resolve_fileobj_with_tags` merge base metadata with file-specific metadata.
-
-### 3.2 BIDS Resolution Logic
-
-- Loads all files using `BIDSLayout`.
-- Converts `BIDSFile` objects to `File` objects via `to_fileobj`.
-- Extracts `IntendedFor` metadata from fmap JSON sidecars.
-- Maps functional files (`func`) to fieldmaps (`fmap`) using `frozenset` tag comparisons:
-  - Builds `mappings` between entities: e.g., `(('task', 'musevent'), ('dir', 'PA'))`.
-  - Generates `intended_for_rules` for each fmap: `{ 'dir.PA': ['task.musevent', 'run.01', 'run.02', 'task.videvent'] }`.
-
-### 3.3 Non-BIDS Resolution Logic
-
-- Uses template-based matching to locate files and extract tags from filenames.
-- Resolves file paths and tags for later indexing.
-- Ensures all resolved files are available for database indexing.
-
----
-
-## 4. Database: Indexing and Tag Management
-
-`Database` wraps a `ResolvedSpec` and provides fast lookup and filtering of files by tags.
-
-### 4.1 Index Construction
-
-- Each `File` is indexed by all its tags (`tags_by_filepaths`) and by entity-value pairs (`filepaths_by_tags`).
-- Handles special relationships from `IntendedFor` for fmap files:
-  - For each fmap entity, removes old tags and adds new tags for the intended functional files.
-
-### 4.2 Core Functionalities
-
-- `get(**filters)` → retrieve file paths matching specific tag-value pairs.
-- `filter(filepaths, **filters)` → subset of files filtered by entity-value conditions.
-- `associations(filepath, **filters)` → find files related to the input file based on shared entities and priorities.
-- `associations2(optional_tags, mandatory_tags)` → advanced associations considering optional and mandatory tag constraints.
-- `tagval(filepath, entity)` → get a single tag value.
-- `tagvaldict(entity)` → retrieve the mapping of tag values to file paths.
-- `tagvalset(entity, filepaths)` → get all observed tag values for an entity within optional file paths.
-- `multitagvalset(entitylist, filepaths, prune=True, min_set_size=1)` → get all multi-entity tag combinations across files, optionally pruning sparse entities.
-
 
 
 - **Resolution** is the process of turning abstract `Spec` file patterns into concrete files with fully populated tags and metadata.
+
+## Process Summary (Stepwise)
+
+1. Start with abstract `Spec`.
+2. For each spec file:
+   1. Check if the path has tags/entities.
+   2. If yes → expand into one or more files using `_resolve_fileobj_with_tags`.
+   3. If no:
+      - If BIDS → parse BIDS directory and metadata via `_resolve_bids`.
+      - Otherwise → keep as-is.
+3. Populate all mappings:
+   - Resolved file → spec file
+   - Spec file → list of resolved files
+   - Resolved file → resolved file object
+4. If BIDS:
+   - Extract sidecar metadata.
+   - Build `IntendedFor` relationships for fieldmaps.
+   - Store all inferred mappings in each `File`.
+5. Make files accessible via:
+   - `fileobj(filepath)`
+   - `specfileobj(filepath)`
+   - `fromspecfileobj(specfileobj)`
+
 - There are three main paths:
 
 1. **BIDS**:
+    - Loads all files using `BIDSLayout`.
+    - Converts `BIDSFile` objects to `File` objects via `to_fileobj`.
+    - Extracts `IntendedFor` metadata from fmap JSON sidecars.
+    - Maps functional files (`func`) to fieldmaps (`fmap`) using `frozenset` tag comparisons:
+  - Builds `mappings` between entities: e.g., `(('task', 'musevent'), ('dir', 'PA'))`.
+  - Generates `intended_for_rules` for each fmap: `{ 'dir.PA': ['task.musevent', 'run.01', 'run.02', 'task.videvent'] }`.
    - Traverse the BIDS directory using `BIDSLayout`.
    - Extract sidecar metadata (e.g., IntendedFor, phase-encoding directions).
    - Map fieldmaps to functional scans.
@@ -265,6 +243,32 @@ For more details check the following section **ResolvedSpec**.
 3. **Non-BIDS**:  
    - Expand `{tag}` placeholders in paths.
    - Create a `File` object for each match.
+    - Uses template-based matching to locate files and extract tags from filenames.
+    - Resolves file paths and tags for later indexing.
+    - Ensures all resolved files are available for database indexing.
+
+
+
+- **Database: Indexing and Tag Management**
+
+`Database` wraps a `ResolvedSpec` and provides fast lookup and filtering of files by tags.
+
+- **Index Construction**
+
+    - Each `File` is indexed by all its tags (`tags_by_filepaths`) and by entity-value pairs (`filepaths_by_tags`).
+    - Handles special relationships from `IntendedFor` for fmap files:
+    - For each fmap entity, removes old tags and adds new tags for the intended functional files.
+
+- **Core Functionalities**
+
+    - `get(**filters)` → retrieve file paths matching specific tag-value pairs.
+    - `filter(filepaths, **filters)` → subset of files filtered by entity-value conditions.
+    - `associations(filepath, **filters)` → find files related to the input file based on shared entities and priorities.
+    - `associations2(optional_tags, mandatory_tags)` → advanced associations considering optional and mandatory tag constraints.
+    - `tagval(filepath, entity)` → get a single tag value.
+    - `tagvaldict(entity)` → retrieve the mapping of tag values to file paths.
+    - `tagvalset(entity, filepaths)` → get all observed tag values for an entity within optional file paths.
+    - `multitagvalset(entitylist, filepaths, prune=True, min_set_size=1)` → get all multi-entity tag combinations across files, optionally pruning sparse entities.
 
 
 ---
@@ -845,27 +849,7 @@ Property `resolved_files` yields all resolved `File` objects in the system.
 
 ---
 
-## 5. Process Summary (Stepwise)
 
-1. Start with abstract `Spec`.
-2. For each spec file:
-   1. Check if the path has tags/entities.
-   2. If yes → expand into one or more files using `_resolve_fileobj_with_tags`.
-   3. If no:
-      - If BIDS → parse BIDS directory and metadata via `_resolve_bids`.
-      - Otherwise → keep as-is.
-3. Populate all mappings:
-   - Resolved file → spec file
-   - Spec file → list of resolved files
-   - Resolved file → resolved file object
-4. If BIDS:
-   - Extract sidecar metadata.
-   - Build `IntendedFor` relationships for fieldmaps.
-   - Store all inferred mappings in each `File`.
-5. Make files accessible via:
-   - `fileobj(filepath)`
-   - `specfileobj(filepath)`
-   - `fromspecfileobj(specfileobj)`
 
 ---
 
