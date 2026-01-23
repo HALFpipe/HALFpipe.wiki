@@ -185,6 +185,24 @@ For more details check the following section **ResolvedSpec**.
 
 `ResolvedSpec` is responsible for converting a high-level `Spec` into fully resolved `File` objects, which represent actual files on disk with parsed metadata, tags, and relationships. It bridges the gap between abstract dataset specifications (which may include placeholders, patterns, or BIDS directories) and concrete files that can be indexed and queried.
 
+
+## Key Concepts
+
+### What "Resolved" Means
+
+- **Resolution** is the process of turning abstract `Spec` file patterns into concrete files with fully populated tags and metadata.
+- Two main branches:
+
+1. **Non-BIDS**:  
+   - Expand `{tag}` placeholders in paths.
+   - Create a `File` object for each match.
+
+2. **BIDS**:
+   - Traverse the BIDS directory using `BIDSLayout`.
+   - Extract sidecar metadata (e.g., IntendedFor, phase-encoding directions).
+   - Map fieldmaps to functional scans.
+   - Generate fully tagged `File` objects that correspond to the BIDS dataset.
+
 ---
 
 ## Overview
