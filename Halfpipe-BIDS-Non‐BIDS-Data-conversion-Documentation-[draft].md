@@ -1,3 +1,6 @@
+# Halfpipe BIDS/Non-BIDS Data conversion Documentation
+---
+
 ## 1. Overview
 
 This documentation explains the workflow and logic behind **`init_workflow`**, `ResolvedSpec`, `Database`, `BidsDatabase`, and associated utilities in the Halfpipe pipeline. The main purpose of this pipeline is to take a **user-provided spec file** (defining files, features, settings, and models) and produce a **ready-to-run rawdata/ directory**, with **both BIDS-compliant and non-BIDS files resolved**, while maintaining metadata, `IntendedFor` relationships, and reproducibility.
@@ -261,18 +264,17 @@ spec.validate()
 
 ---
 
+
 ## 3.3. `ResolvedSpec`: Materialization Layer
 
 **Purpose:**
-`ResolvedSpec` is the **first step in materializing rawdata directory**. It takes a `Spec` and **resolves all file paths** to concrete `File` objects, handling:
+`ResolvedSpec` is the **first step in materializing the rawdata directory**. It takes a `Spec` and **resolves all file paths** to concrete `File` objects, handling **three distinct cases** of file inputs:
 
-* Local file globs (`tag_glob`)
-* BIDS datasets
-* Metadata extraction
-* `IntendedFor` relationships in fMRI fieldmaps
+1. **Direct files** – paths that exist as-is on disk (standard files).
+2. **Non-BIDS file patterns** – paths specified via globs or tags that must be expanded using `tag_glob`.
+3. **BIDS datasets** – files inside a BIDS dataset, including sidecar metadata and `IntendedFor` relationships (e.g., fieldmaps → functional runs).
 
 **Creation:**
-
 `ResolvedSpec` is automatically created **when `Database` is initialized**:
 
 ```python
@@ -283,12 +285,14 @@ database = Database(spec)
 **Key Responsibilities:**
 
 1. Materialize abstract spec files into actual `File` objects
+
 2. Handle **BIDS directories**:
 
    * Uses `bids.layout.BIDSLayout` to discover files
    * Loads sidecar metadata
    * Matches fieldmaps to target functional files using `IntendedFor`
-3. Maintain mappings:
+
+3. Maintain in-memory mappings:
 
    * `fileobj_by_filepaths`: lookup `File` by resolved path
    * `specfileobj_by_filepaths`: lookup original spec file by resolved path
@@ -296,9 +300,9 @@ database = Database(spec)
 
 **Core Methods:**
 
-* `_resolve_fileobj_with_tags(fileobj)`: resolves local globs
-* `_resolve_bids(fileobj)`: resolves a BIDS directory, including `IntendedFor`
-* `resolve(fileobj)`: decides which of the above to call; returns list of resolved `File`s
+* `_resolve_fileobj_with_tags(fileobj)`: resolves non-BIDS file patterns / globs
+* `_resolve_bids(fileobj)`: resolves files inside BIDS datasets, including `IntendedFor`
+* `resolve(fileobj)`: dispatches to the appropriate resolver based on file type; returns list of resolved `File`s
 * `fileobj(filepath) / specfileobj(filepath) / fromspecfileobj(specfileobj)`: lookup helpers
 
 **Examples (inline, during resolution):**
@@ -306,15 +310,19 @@ database = Database(spec)
 ```python
 # When initializing the Database:
 resolved_spec = ResolvedSpec(spec)
-resolved_files = resolved_spec.resolve(spec.files[0])  # resolves glob or BIDS dir
+
+# Resolves direct files, non-BIDS patterns, or BIDS datasets
+resolved_files = resolved_spec.resolve(spec.files[0])
 for f in resolved_files:
     print(f.path, f.tags)
 ```
 
 **Notes:**
 
-* This **does the actual file discovery**, but **does not copy or move files**.
-* Works in memory and populates structures for the Database.
+* Supports **all three file types** (direct, non-BIDS patterns, BIDS)
+* **Performs file discovery in memory only**; does **not copy or move files**
+* Populates structures used later by `Database` and `BidsDatabase`
+
 
 ---
 
