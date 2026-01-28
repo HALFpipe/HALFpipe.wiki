@@ -1,6 +1,3 @@
-# Halfpipe BIDS/Non-BIDS Data conversion Documentation
----
-
 ## 1. Overview
 
 This documentation explains the workflow and logic behind **`init_workflow`**, `ResolvedSpec`, `Database`, `BidsDatabase`, and associated utilities in the Halfpipe pipeline. The main purpose of this pipeline is to take a **user-provided spec file** (defining files, features, settings, and models) and produce a **ready-to-run rawdata/ directory**, with **both BIDS-compliant and non-BIDS files resolved**, while maintaining metadata, `IntendedFor` relationships, and reproducibility.
